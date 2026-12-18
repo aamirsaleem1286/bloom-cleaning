@@ -1,0 +1,36 @@
+{"timestamp":"00:00:03.380","source":"Server","level":"LOG","message":""}
+{"timestamp":"00:00:03.383","source":"Server","level":"LOG","message":"✓ Generated AGENTS.md for AI agents. Set `agentRules: false` in next.config to disable."}
+{"timestamp":"00:00:03.392","source":"Server","level":"LOG","message":"✓ Generated upgrade instructions in AGENTS.md. Set `experimental.agentUpgrade: false` in next.config to disable."}
+{"timestamp":"00:00:09.883","source":"Server","level":"LOG","message":"○ Compiling / ..."}
+{"timestamp":"00:00:25.975","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:00:34.028","source":"Server","level":"ERROR","message":"⨯ \"upstream image response timed out for\" \"https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=100&auto=format&fit=crop&face\""}
+{"timestamp":"00:00:34.031","source":"Server","level":"ERROR","message":"⨯ \"upstream image response timed out for\" \"https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=100&auto=format&fit=crop&face\""}
+{"timestamp":"00:00:34.034","source":"Server","level":"ERROR","message":"⨯ \"upstream image response timed out for\" \"https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=100&auto=format&fit=crop&face\""}
+{"timestamp":"00:00:37.569","source":"Browser","level":"WARN","message":"THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."}
+{"timestamp":"00:00:37.772","source":"Server","level":"WARN","message":"[browser] \"\\u001b[33mTHREE.Clock: This module has been deprecated. Please use THREE.Timer instead.\\u001b[39m\""}
+{"timestamp":"00:00:37.772","source":"Browser","level":"WARN","message":"THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."}
+{"timestamp":"00:00:37.804","source":"Server","level":"WARN","message":"[browser] \"\\u001b[33mTHREE.Clock: This module has been deprecated. Please use THREE.Timer instead.\\u001b[39m\""}
+{"timestamp":"00:03:47.219","source":"Server","level":"LOG","message":"✓ Compiled in 3.3s"}
+{"timestamp":"00:06:26.493","source":"Server","level":"LOG","message":"✓ Compiled in 271ms"}
+{"timestamp":"00:06:41.005","source":"Server","level":"LOG","message":"✓ Compiled in 119ms"}
+{"timestamp":"00:06:45.549","source":"Server","level":"WARN","message":"⚠ Fast Refresh had to perform a full reload due to a runtime error."}
+{"timestamp":"00:06:45.947","source":"Server","level":"LOG","message":"✓ Compiled in 152ms"}
+{"timestamp":"00:06:46.315","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:06:53.819","source":"Server","level":"LOG","message":"✓ Compiled in 212ms"}
+{"timestamp":"00:06:57.810","source":"Server","level":"LOG","message":"✓ Compiled in 107ms"}
+{"timestamp":"00:07:02.163","source":"Server","level":"LOG","message":"✓ Compiled in 112ms"}
+{"timestamp":"00:07:28.476","source":"Server","level":"LOG","message":"✓ Compiled in 80ms"}
+{"timestamp":"00:08:36.947","source":"Browser","level":"WARN","message":"THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."}
+{"timestamp":"00:08:36.948","source":"Server","level":"WARN","message":"[browser] \"\\u001b[33mTHREE.Clock: This module has been deprecated. Please use THREE.Timer instead.\\u001b[39m\""}
+{"timestamp":"00:08:36.948","source":"Browser","level":"WARN","message":"THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."}
+{"timestamp":"00:08:36.949","source":"Server","level":"WARN","message":"[browser] \"\\u001b[33mTHREE.Clock: This module has been deprecated. Please use THREE.Timer instead.\\u001b[39m\""}
+{"timestamp":"00:08:39.072","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:08:40.168","source":"Browser","level":"WARN","message":"THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."}
+{"timestamp":"00:08:40.169","source":"Server","level":"WARN","message":"[browser] \"\\u001b[33mTHREE.Clock: This module has been deprecated. Please use THREE.Timer instead.\\u001b[39m\""}
+{"timestamp":"00:08:40.169","source":"Browser","level":"WARN","message":"THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."}
+{"timestamp":"00:08:40.170","source":"Server","level":"WARN","message":"[browser] \"\\u001b[33mTHREE.Clock: This module has been deprecated. Please use THREE.Timer instead.\\u001b[39m\""}
+{"timestamp":"00:09:00.834","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:09:01.876","source":"Browser","level":"WARN","message":"THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."}
+{"timestamp":"00:09:01.877","source":"Server","level":"WARN","message":"[browser] \"\\u001b[33mTHREE.Clock: This module has been deprecated. Please use THREE.Timer instead.\\u001b[39m\""}
+{"timestamp":"00:09:01.877","source":"Browser","level":"WARN","message":"THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."}
+{"timestamp":"00:09:01.878","source":"Server","level":"WARN","message":"[browser] \"\\u001b[33mTHREE.Clock: This module has been deprecated. Please use THREE.Timer instead.\\u001b[39m\""}

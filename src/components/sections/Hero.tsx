@@ -1,0 +1,77 @@
+"use client";
+
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowRight, Star, ShieldCheck, Leaf, Clock } from "lucide-react";
+import { Button } from "@/components/ui/Button";
+import { siteConfig } from "@/config/site";
+import { HeroSceneWrapper } from "@/components/3d/SceneWrapper";
+
+export function Hero() {
+  const reduce = useReducedMotion();
+  const anim = (delay: number) =>
+    reduce
+      ? {}
+      : {
+          initial: { opacity: 0, y: 24 },
+          animate: { opacity: 1, y: 0 },
+          transition: { duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] as const },
+        };
+
+  return (
+    <section className="relative min-h-[100svh] flex items-center overflow-hidden pt-28 pb-16 hero-mesh">
+      <div className="absolute inset-0 grain" />
+      <div className="absolute inset-0 lg:left-[35%]">
+        <HeroSceneWrapper />
+      </div>
+      {/* soft overlay to keep text readable */}
+      <div className="absolute inset-0 bg-gradient-to-r from-[#f6fbf9] via-[#f6fbf9]/92 to-[#f6fbf9]/20 lg:to-transparent pointer-events-none" />
+      <div className="absolute bottom-0 inset-x-0 h-32 bg-gradient-to-t from-[#fbfefd] to-transparent pointer-events-none" />
+
+      <div className="container-shell relative z-10">
+        <div className="max-w-2xl">
+          <motion.div {...anim(0)} className="inline-flex items-center gap-2 rounded-full bg-white/80 border border-brand/15 px-4 py-2 shadow-sm backdrop-blur">
+            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-brand-soft text-brand">
+              <Star className="h-3 w-3 fill-current" />
+            </span>
+            <span className="text-xs font-semibold tracking-wide text-brand-dark uppercase">Trusted Cleaning in Kuala Lumpur</span>
+          </motion.div>
+
+          <motion.h1 {...anim(0.1)} className="mt-7 font-display text-4xl sm:text-5xl lg:text-6xl xl:text-[4.25rem] leading-[1.06] tracking-tight text-foreground text-balance">
+            A cleaner space,
+            <span className="block text-brand">a brighter day.</span>
+          </motion.h1>
+
+          <motion.p {...anim(0.2)} className="mt-6 text-lg sm:text-xl leading-relaxed text-muted max-w-xl">
+            {siteConfig.tagline} Professional home and office cleaning across Kuala Lumpur, delivered with care, eco-friendly products, and a satisfaction guarantee.
+          </motion.p>
+
+          <motion.div {...anim(0.3)} className="mt-9 flex flex-wrap items-center gap-4">
+            <Button href="/contact#quote" size="lg">
+              Get Free Quote <ArrowRight className="h-4 w-4" />
+            </Button>
+            <Button href={siteConfig.whatsapp + "?text=" + encodeURIComponent("Hi MK Bloom Enterprise, I would like to book a cleaning service.")} variant="outline" size="lg" external>
+              Book via WhatsApp
+            </Button>
+          </motion.div>
+
+          <motion.div {...anim(0.4)} className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-muted">
+            <span className="inline-flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-brand" /> SSM Registered</span>
+            <span className="inline-flex items-center gap-2"><Leaf className="h-4 w-4 text-brand" /> Eco-Friendly Products</span>
+            <span className="inline-flex items-center gap-2"><Clock className="h-4 w-4 text-brand" /> No Upfront Payment</span>
+          </motion.div>
+
+          <motion.div {...anim(0.5)} className="mt-12 flex items-center gap-6">
+            <div className="relative flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-soft text-brand-dark shadow-sm">
+              <Star className="h-6 w-6 text-brand fill-brand/20" />
+              <span className="absolute -right-2 -top-2 rounded-full bg-brand px-2 py-0.5 text-[10px] font-bold text-white shadow">5+</span>
+            </div>
+            <div>
+              <p className="text-sm font-semibold text-foreground">Trusted local cleaning team</p>
+              <p className="text-xs text-muted">Serving Kuala Lumpur with 5+ years of experience</p>
+            </div>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+}

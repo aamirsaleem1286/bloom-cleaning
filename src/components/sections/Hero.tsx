@@ -34,7 +34,7 @@ export function Hero() {
         <HeroSceneWrapper />
       </div>
       {/* soft overlay to keep text readable */}
-      <div className="absolute inset-0 bg-gradient-to-r from-[#f6fbf9] via-[#f6fbf9]/92 to-[#f6fbf9]/20 lg:to-transparent pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#f6fbf9]/85 via-[#f6fbf9]/60 to-[#f6fbf9]/5 lg:from-[#f6fbf9] lg:via-[#f6fbf9]/92 lg:to-transparent pointer-events-none" />
       <div className="absolute bottom-0 inset-x-0 h-32 bg-gradient-to-t from-[#fbfefd] to-transparent pointer-events-none" />
 
       <div className="container-shell relative z-10">

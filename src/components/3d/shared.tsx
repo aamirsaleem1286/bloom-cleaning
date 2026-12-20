@@ -176,6 +176,40 @@ export function RisingBubbles({
   );
 }
 
+/**
+ * Phone tilt (gyroscope) as a -1..1 value, so 3D scenes move when the phone is tilted.
+ * On iPhone, permission is asked once on the first tap (Apple requires a tap for it).
+ */
+export function useGyro(enabled: boolean) {
+  const tilt = useRef({ x: 0, y: 0, active: false });
+  useEffect(() => {
+    if (!enabled || typeof window === "undefined" || !("DeviceOrientationEvent" in window)) return;
+    let base: { b: number; g: number } | null = null;
+    const onOrient = (e: DeviceOrientationEvent) => {
+      if (e.beta == null || e.gamma == null) return;
+      if (!base) base = { b: e.beta, g: e.gamma };
+      tilt.current.x = THREE.MathUtils.clamp((e.gamma - base.g) / 25, -1, 1);
+      tilt.current.y = THREE.MathUtils.clamp(-(e.beta - base.b) / 25, -1, 1);
+      tilt.current.active = true;
+    };
+    const DOE = DeviceOrientationEvent as unknown as { requestPermission?: () => Promise<string> };
+    const start = () => window.addEventListener("deviceorientation", onOrient);
+    let asked = false;
+    const askOnTap = () => {
+      if (asked) return;
+      asked = true;
+      DOE.requestPermission?.().then((r) => r === "granted" && start()).catch(() => {});
+    };
+    if (typeof DOE.requestPermission === "function") window.addEventListener("touchend", askOnTap, { once: true });
+    else start();
+    return () => {
+      window.removeEventListener("deviceorientation", onOrient);
+      window.removeEventListener("touchend", askOnTap);
+    };
+  }, [enabled]);
+  return tilt;
+}
+
 /** True while the element is on screen, so the canvas stops drawing when scrolled away (saves battery). */
 export function useOnScreen<T extends Element>(rootMargin = "100px") {
   const ref = useRef<T>(null);

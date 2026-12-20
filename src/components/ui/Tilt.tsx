@@ -1,7 +1,7 @@
 "use client";
 
-import { useRef, type ReactNode, type PointerEvent } from "react";
-import { motion, useMotionTemplate, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
+import { useRef, useSyncExternalStore, type ReactNode, type PointerEvent } from "react";
+import { motion, useMotionTemplate, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 type Props = {
@@ -17,9 +17,20 @@ type Props = {
 
 const spring = { stiffness: 220, damping: 20, mass: 0.6 };
 
+function subscribeTouch(cb: () => void) {
+  const mq = window.matchMedia("(hover: none)");
+  mq.addEventListener("change", cb);
+  return () => mq.removeEventListener("change", cb);
+}
+/** Phones/tablets: no mouse hover. */
+function useIsTouch() {
+  return useSyncExternalStore(subscribeTouch, () => window.matchMedia("(hover: none)").matches, () => false);
+}
+
 /**
  * Wraps a card and tilts it in 3D toward the mouse, with a soft moving shine.
- * Only reacts to a mouse or pen (not touch), and does nothing for reduced-motion users.
+ * On phones the card also rocks gently in 3D as it scrolls past, and tilts toward a finger press.
+ * Does nothing for reduced-motion users.
  * Children can pop forward with the `tilt-pop` class (see globals.css).
  */
 export function Tilt({ children, className, max = 9, glare = true, radius = "1.5rem" }: Props) {
@@ -27,7 +38,12 @@ export function Tilt({ children, className, max = 9, glare = true, radius = "1.5
   const ref = useRef<HTMLDivElement>(null);
   const px = useMotionValue(0.5);
   const py = useMotionValue(0.5);
-  const rotateX = useSpring(useTransform(py, [0, 1], [max, -max]), spring);
+  const touch = useIsTouch();
+  // scroll-linked rock: tipped back when entering from below, flat in the middle, tipped forward when leaving
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const scrollTilt = useTransform(scrollYProgress, [0, 0.5, 1], touch ? [max * 1.4, 0, -max * 1.4] : [0, 0, 0]);
+  const pointerX = useTransform(py, [0, 1], [max, -max]);
+  const rotateX = useSpring(useTransform(() => pointerX.get() + scrollTilt.get()), spring);
   const rotateY = useSpring(useTransform(px, [0, 1], [-max, max]), spring);
   const gx = useTransform(px, (v) => `${v * 100}%`);
   const gy = useTransform(py, (v) => `${v * 100}%`);
@@ -37,7 +53,7 @@ export function Tilt({ children, className, max = 9, glare = true, radius = "1.5
   if (reduce) return <div className={className}>{children}</div>;
 
   const onMove = (e: PointerEvent<HTMLDivElement>) => {
-    if (e.pointerType === "touch" || !ref.current) return;
+    if (!ref.current) return;
     const r = ref.current.getBoundingClientRect();
     px.set((e.clientX - r.left) / r.width);
     py.set((e.clientY - r.top) / r.height);
@@ -54,7 +70,10 @@ export function Tilt({ children, className, max = 9, glare = true, radius = "1.5
       <motion.div
         ref={ref}
         onPointerMove={onMove}
+        onPointerDown={onMove}
         onPointerLeave={onLeave}
+        onPointerUp={onLeave}
+        onPointerCancel={onLeave}
         style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
         className="relative h-full"
       >

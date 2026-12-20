@@ -1885,6 +1885,17 @@
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
   }
 
+  .from-\[\#f6fbf9\]\/85 {
+    --tw-gradient-from: #f6fbf9d9;
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+
+  @supports (color: lab(0% 0 0)) {
+    .from-\[\#f6fbf9\]\/85 {
+      --tw-gradient-from: lab(98.195% -1.97315 .353181 / .85);
+    }
+  }
+
   .from-\[\#fbfefd\] {
     --tw-gradient-from: #fbfefd;
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
@@ -1930,6 +1941,18 @@
   @supports (color: lab(0% 0 0)) {
     .via-\[\#0f2a1f\]\/75 {
       --tw-gradient-via: lab(14.675% -13.3384 3.93531 / .75);
+    }
+  }
+
+  .via-\[\#f6fbf9\]\/60 {
+    --tw-gradient-via: #f6fbf999;
+    --tw-gradient-via-stops: var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-via) var(--tw-gradient-via-position), var(--tw-gradient-to) var(--tw-gradient-to-position);
+    --tw-gradient-stops: var(--tw-gradient-via-stops);
+  }
+
+  @supports (color: lab(0% 0 0)) {
+    .via-\[\#f6fbf9\]\/60 {
+      --tw-gradient-via: lab(98.195% -1.97315 .353181 / .6);
     }
   }
 
@@ -1982,6 +2005,17 @@
   .to-\[\#e8f5ef\] {
     --tw-gradient-to: #e8f5ef;
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+
+  .to-\[\#f6fbf9\]\/5 {
+    --tw-gradient-to: #f6fbf90d;
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+
+  @supports (color: lab(0% 0 0)) {
+    .to-\[\#f6fbf9\]\/5 {
+      --tw-gradient-to: lab(98.195% -1.97315 .353181 / .05);
+    }
   }
 
   .to-\[\#f6fbf9\]\/20 {
@@ -3274,6 +3308,23 @@
 
     .lg\:gap-16 {
       gap: calc(var(--spacing) * 16);
+    }
+
+    .lg\:from-\[\#f6fbf9\] {
+      --tw-gradient-from: #f6fbf9;
+      --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+    }
+
+    .lg\:via-\[\#f6fbf9\]\/92 {
+      --tw-gradient-via: #f6fbf9eb;
+      --tw-gradient-via-stops: var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-via) var(--tw-gradient-via-position), var(--tw-gradient-to) var(--tw-gradient-to-position);
+      --tw-gradient-stops: var(--tw-gradient-via-stops);
+    }
+
+    @supports (color: lab(0% 0 0)) {
+      .lg\:via-\[\#f6fbf9\]\/92 {
+        --tw-gradient-via: lab(98.195% -1.97315 .353181 / .92);
+      }
     }
 
     .lg\:to-transparent {

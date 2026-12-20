@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Float, Sparkles } from "@react-three/drei";
 import * as THREE from "three";
-import { RisingBubbles, Sparkle, StudioEnvironment, useBubbleMaterial, useOnScreen, useSparkleGeometry, type Quality } from "./shared";
+import { RisingBubbles, Sparkle, StudioEnvironment, useBubbleMaterial, useGyro, useOnScreen, useSparkleGeometry, type Quality } from "./shared";
 
 const BIG: { p: [number, number, number]; s: number }[] = [
   { p: [-1.9, 0.5, 0], s: 0.95 },
@@ -19,13 +19,17 @@ function BScene({ quality }: { quality: Quality }) {
   const mint = useBubbleMaterial("#a9e2ca", 0.36);
   const sparkle = useSparkleGeometry();
   const high = quality === "high";
+  const gyro = useGyro(!high);
 
   useFrame((state) => {
     const g = group.current;
     if (!g) return;
     const t = state.clock.elapsedTime;
-    g.rotation.y = THREE.MathUtils.lerp(g.rotation.y, Math.sin(t * 0.12) * 0.15 + state.pointer.x * 0.25, 0.05);
-    g.rotation.x = THREE.MathUtils.lerp(g.rotation.x, -state.pointer.y * 0.15, 0.05);
+    const gy = gyro.current;
+    const px = gy.active ? gy.x * 0.5 : state.pointer.x * 0.25;
+    const py = gy.active ? gy.y * 0.3 : state.pointer.y * 0.15;
+    g.rotation.y = THREE.MathUtils.lerp(g.rotation.y, Math.sin(t * 0.12) * 0.15 + px, 0.05);
+    g.rotation.x = THREE.MathUtils.lerp(g.rotation.x, -py, 0.05);
   });
 
   return (
@@ -43,7 +47,7 @@ function BScene({ quality }: { quality: Quality }) {
         ))}
         <Sparkle geometry={sparkle} position={[0.9, 0.2, 0.8]} scale={0.24} color="#5fd3a4" />
         <Sparkle geometry={sparkle} position={[-2.4, -1.3, 0.4]} scale={0.15} color="#ffffff" speed={1.2} />
-        <RisingBubbles count={high ? 26 : 10} area={[7, 5, 2]} material={mint} maxScale={0.16} speed={0.3} />
+        <RisingBubbles count={high ? 26 : 18} area={[7, 5, 2]} material={mint} maxScale={0.16} speed={0.3} />
       </group>
       <Sparkles count={high ? 60 : 24} scale={[7, 4, 3]} size={2} speed={0.3} opacity={0.6} color="#a7e2c9" />
       <StudioEnvironment />

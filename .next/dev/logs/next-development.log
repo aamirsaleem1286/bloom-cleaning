@@ -356,3 +356,9 @@
 {"timestamp":"16:30:06.175","source":"Server","level":"WARN","message":"[browser] \"\\u001b[33mTHREE.MeshPhysicalMaterial: The \\\"iridescenceThicknessRange\\\" property has been replaced by \\\"iridescenceThicknessMinimum\\\" and \\\"iridescenceThicknessMaximum\\\".\\u001b[39m\" \"\\u001b[2m(src/components/3d/shared.tsx:38:7)\\u001b[22m\""}
 {"timestamp":"16:30:06.175","source":"Browser","level":"WARN","message":"THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."}
 {"timestamp":"16:30:06.175","source":"Server","level":"WARN","message":"[browser] \"\\u001b[33mTHREE.Clock: This module has been deprecated. Please use THREE.Timer instead.\\u001b[39m\""}
+{"timestamp":"16:39:22.895","source":"Server","level":"LOG","message":"✓ Compiled in 193ms"}
+{"timestamp":"16:39:23.357","source":"Server","level":"LOG","message":"✓ Compiled in 123ms"}
+{"timestamp":"16:39:23.966","source":"Server","level":"LOG","message":"✓ Compiled in 144ms"}
+{"timestamp":"16:39:24.703","source":"Server","level":"LOG","message":"✓ Compiled in 113ms"}
+{"timestamp":"16:39:25.220","source":"Server","level":"LOG","message":"✓ Compiled in 191ms"}
+{"timestamp":"16:39:25.924","source":"Server","level":"LOG","message":"✓ Compiled in 271ms"}

@@ -9,6 +9,8 @@ import {
   Brush,
   HardHat,
   Truck,
+  Wind,
+  PaintRoller,
   type LucideIcon,
 } from "lucide-react";
 
@@ -23,6 +25,8 @@ const map: Record<string, LucideIcon> = {
   brush: Brush,
   hardhat: HardHat,
   truck: Truck,
+  wind: Wind,
+  paintroller: PaintRoller,
 };
 
 export function ServiceIcon({ name, className }: { name: string; className?: string }) {

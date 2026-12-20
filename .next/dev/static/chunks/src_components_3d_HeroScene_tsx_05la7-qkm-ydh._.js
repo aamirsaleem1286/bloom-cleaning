@@ -10,169 +10,93 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$react$2d$three$2f$fiber$2f$dist$2f$react$2d$three$2d$fiber$2e$esm$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__ = __turbopack_context__.i("[project]/node_modules/@react-three/fiber/dist/react-three-fiber.esm.js [app-client] (ecmascript) <locals>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$react$2d$three$2f$fiber$2f$dist$2f$events$2d$e51d7528$2e$esm$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__F__as__useFrame$3e$__ = __turbopack_context__.i("[project]/node_modules/@react-three/fiber/dist/events-e51d7528.esm.js [app-client] (ecmascript) <export F as useFrame>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$react$2d$three$2f$drei$2f$core$2f$Float$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/@react-three/drei/core/Float.js [app-client] (ecmascript)");
-var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$react$2d$three$2f$drei$2f$core$2f$Environment$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/@react-three/drei/core/Environment.js [app-client] (ecmascript)");
-var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$react$2d$three$2f$drei$2f$core$2f$MeshDistortMaterial$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/@react-three/drei/core/MeshDistortMaterial.js [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$react$2d$three$2f$drei$2f$core$2f$Sparkles$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/@react-three/drei/core/Sparkles.js [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$react$2d$three$2f$drei$2f$core$2f$ContactShadows$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/@react-three/drei/core/ContactShadows.js [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$core$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/three/build/three.core.js [app-client] (ecmascript)");
-var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$utils$2f$reduced$2d$motion$2f$use$2d$reduced$2d$motion$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/framer-motion/dist/es/utils/reduced-motion/use-reduced-motion.mjs [app-client] (ecmascript)");
+(()=>{
+    const e = new Error("Cannot find module './shared'");
+    e.code = 'MODULE_NOT_FOUND';
+    throw e;
+})();
 ;
-var _s = __turbopack_context__.k.signature(), _s1 = __turbopack_context__.k.signature(), _s2 = __turbopack_context__.k.signature(), _s3 = __turbopack_context__.k.signature(), _s4 = __turbopack_context__.k.signature();
+var _s = __turbopack_context__.k.signature(), _s1 = __turbopack_context__.k.signature(), _s2 = __turbopack_context__.k.signature();
 "use client";
 ;
 ;
 ;
 ;
 ;
-function Bubble({ position, scale, speed, color, distort = 0.25 }) {
+/** The big centre bubble: an iridescent soap bubble with orbiting rings and a soft mint core. */ function HeroBubble() {
     _s();
     const ref = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])(null);
+    const shell = useBubbleMaterial("#e3f8ef", 0.4);
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$react$2d$three$2f$fiber$2f$dist$2f$events$2d$e51d7528$2e$esm$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__F__as__useFrame$3e$__["useFrame"])({
-        "Bubble.useFrame": (state)=>{
+        "HeroBubble.useFrame": (state)=>{
             if (!ref.current) return;
-            ref.current.position.y = position[1] + Math.sin(state.clock.elapsedTime * speed + position[0]) * 0.18;
-            ref.current.rotation.x = state.clock.elapsedTime * 0.15;
-            ref.current.rotation.z = state.clock.elapsedTime * 0.1;
+            const t = state.clock.elapsedTime;
+            ref.current.rotation.y = t * 0.18;
+            ref.current.rotation.x = Math.sin(t * 0.25) * 0.08;
+            // slow "breathing" like a real bubble
+            const b = 1 + Math.sin(t * 0.9) * 0.025;
+            ref.current.scale.set(b, 1 / b, b);
         }
-    }["Bubble.useFrame"]);
-    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$react$2d$three$2f$drei$2f$core$2f$Float$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Float"], {
-        speed: speed,
-        rotationIntensity: 0.4,
-        floatIntensity: 0.6,
-        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("mesh", {
-            ref: ref,
-            position: position,
-            scale: scale,
-            children: [
-                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("sphereGeometry", {
-                    args: [
-                        1,
-                        64,
-                        64
-                    ]
-                }, void 0, false, {
-                    fileName: "[project]/src/components/3d/HeroScene.tsx",
-                    lineNumber: 20,
-                    columnNumber: 9
-                }, this),
-                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$react$2d$three$2f$drei$2f$core$2f$MeshDistortMaterial$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshDistortMaterial"], {
-                    color: color,
-                    transparent: true,
-                    opacity: 0.55,
-                    roughness: 0.05,
-                    metalness: 0.1,
-                    distort: distort,
-                    speed: 1.8,
-                    envMapIntensity: 1.2
-                }, void 0, false, {
-                    fileName: "[project]/src/components/3d/HeroScene.tsx",
-                    lineNumber: 21,
-                    columnNumber: 9
-                }, this)
-            ]
-        }, void 0, true, {
-            fileName: "[project]/src/components/3d/HeroScene.tsx",
-            lineNumber: 19,
-            columnNumber: 7
-        }, this)
-    }, void 0, false, {
-        fileName: "[project]/src/components/3d/HeroScene.tsx",
-        lineNumber: 18,
-        columnNumber: 5
-    }, this);
-}
-_s(Bubble, "8QVLrcMdYxPUkj6ry5zpyt6J6X8=", false, function() {
-    return [
-        __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$react$2d$three$2f$fiber$2f$dist$2f$events$2d$e51d7528$2e$esm$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__F__as__useFrame$3e$__["useFrame"]
-    ];
-});
-_c = Bubble;
-function GlassCore() {
-    _s1();
-    const ref = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])(null);
-    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$react$2d$three$2f$fiber$2f$dist$2f$events$2d$e51d7528$2e$esm$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__F__as__useFrame$3e$__["useFrame"])({
-        "GlassCore.useFrame": (state)=>{
-            if (!ref.current) return;
-            ref.current.rotation.y = state.clock.elapsedTime * 0.18;
-            ref.current.rotation.x = Math.sin(state.clock.elapsedTime * 0.25) * 0.08;
-        }
-    }["GlassCore.useFrame"]);
+    }["HeroBubble.useFrame"]);
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("group", {
         ref: ref,
-        position: [
-            0.2,
-            0.1,
-            0
-        ],
         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$react$2d$three$2f$drei$2f$core$2f$Float$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Float"], {
             speed: 1.4,
-            rotationIntensity: 0.3,
-            floatIntensity: 0.8,
+            rotationIntensity: 0.25,
+            floatIntensity: 0.7,
             children: [
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("mesh", {
-                    children: [
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("sphereGeometry", {
-                            args: [
-                                1.15,
-                                64,
-                                64
-                            ]
-                        }, void 0, false, {
-                            fileName: "[project]/src/components/3d/HeroScene.tsx",
-                            lineNumber: 47,
-                            columnNumber: 11
-                        }, this),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$react$2d$three$2f$drei$2f$core$2f$MeshDistortMaterial$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshDistortMaterial"], {
-                            color: "#bfead8",
-                            transparent: true,
-                            opacity: 0.42,
-                            roughness: 0.02,
-                            metalness: 0.15,
-                            distort: 0.18,
-                            speed: 1.2,
-                            envMapIntensity: 1.8
-                        }, void 0, false, {
-                            fileName: "[project]/src/components/3d/HeroScene.tsx",
-                            lineNumber: 48,
-                            columnNumber: 11
-                        }, this)
-                    ]
-                }, void 0, true, {
+                    material: shell,
+                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("sphereGeometry", {
+                        args: [
+                            1.25,
+                            96,
+                            96
+                        ]
+                    }, void 0, false, {
+                        fileName: "[project]/src/components/3d/HeroScene.tsx",
+                        lineNumber: 26,
+                        columnNumber: 11
+                    }, this)
+                }, void 0, false, {
                     fileName: "[project]/src/components/3d/HeroScene.tsx",
-                    lineNumber: 46,
+                    lineNumber: 25,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("mesh", {
-                    scale: 0.72,
+                    scale: 0.62,
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("sphereGeometry", {
                             args: [
                                 1,
-                                64,
-                                64
+                                48,
+                                48
                             ]
                         }, void 0, false, {
                             fileName: "[project]/src/components/3d/HeroScene.tsx",
-                            lineNumber: 60,
+                            lineNumber: 29,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("meshPhysicalMaterial", {
                             color: "#5fcfa3",
                             transparent: true,
-                            opacity: 0.18,
-                            roughness: 0.1,
-                            metalness: 0.2,
+                            opacity: 0.22,
+                            roughness: 0.15,
                             clearcoat: 1,
-                            clearcoatRoughness: 0.1
+                            emissive: "#3fbf8f",
+                            emissiveIntensity: 0.15
                         }, void 0, false, {
                             fileName: "[project]/src/components/3d/HeroScene.tsx",
-                            lineNumber: 61,
+                            lineNumber: 30,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/3d/HeroScene.tsx",
-                    lineNumber: 59,
+                    lineNumber: 28,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("mesh", {
@@ -184,31 +108,31 @@ function GlassCore() {
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("torusGeometry", {
                             args: [
-                                1.7,
-                                0.035,
+                                1.75,
+                                0.03,
                                 16,
-                                120
+                                160
                             ]
                         }, void 0, false, {
                             fileName: "[project]/src/components/3d/HeroScene.tsx",
-                            lineNumber: 64,
+                            lineNumber: 33,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("meshStandardMaterial", {
                             color: "#8fdcc0",
-                            metalness: 0.6,
-                            roughness: 0.2,
+                            metalness: 0.7,
+                            roughness: 0.18,
                             transparent: true,
-                            opacity: 0.8
+                            opacity: 0.85
                         }, void 0, false, {
                             fileName: "[project]/src/components/3d/HeroScene.tsx",
-                            lineNumber: 65,
+                            lineNumber: 34,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/3d/HeroScene.tsx",
-                    lineNumber: 63,
+                    lineNumber: 32,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("mesh", {
@@ -220,168 +144,85 @@ function GlassCore() {
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("torusGeometry", {
                             args: [
-                                1.45,
-                                0.02,
+                                1.5,
+                                0.018,
                                 16,
-                                120
+                                160
                             ]
                         }, void 0, false, {
                             fileName: "[project]/src/components/3d/HeroScene.tsx",
-                            lineNumber: 68,
+                            lineNumber: 37,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("meshStandardMaterial", {
                             color: "#d7f5ea",
-                            metalness: 0.5,
-                            roughness: 0.25,
+                            metalness: 0.6,
+                            roughness: 0.2,
                             transparent: true,
-                            opacity: 0.7
+                            opacity: 0.75
                         }, void 0, false, {
                             fileName: "[project]/src/components/3d/HeroScene.tsx",
-                            lineNumber: 69,
+                            lineNumber: 38,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/3d/HeroScene.tsx",
-                    lineNumber: 67,
+                    lineNumber: 36,
                     columnNumber: 9
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/src/components/3d/HeroScene.tsx",
-            lineNumber: 45,
+            lineNumber: 24,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/src/components/3d/HeroScene.tsx",
-        lineNumber: 44,
+        lineNumber: 23,
         columnNumber: 5
     }, this);
 }
-_s1(GlassCore, "8QVLrcMdYxPUkj6ry5zpyt6J6X8=", false, function() {
+_s(HeroBubble, "TCTm1Zoy9V0i0Njf00jvDGazjtE=", false, function() {
     return [
+        useBubbleMaterial,
         __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$react$2d$three$2f$fiber$2f$dist$2f$events$2d$e51d7528$2e$esm$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__F__as__useFrame$3e$__["useFrame"]
     ];
 });
-_c1 = GlassCore;
-function MiniBubbles() {
-    _s2();
-    const bubbles = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useMemo"])({
-        "MiniBubbles.useMemo[bubbles]": ()=>{
-            const arr = [];
-            const seeds = [
-                [
-                    -2.4,
-                    1.2,
-                    -1.2
-                ],
-                [
-                    2.6,
-                    0.9,
-                    -0.8
-                ],
-                [
-                    -1.8,
-                    -1.2,
-                    -0.5
-                ],
-                [
-                    2.2,
-                    -1.1,
-                    -1.4
-                ],
-                [
-                    3.1,
-                    0.2,
-                    -1.8
-                ],
-                [
-                    -3.0,
-                    -0.2,
-                    -1.6
-                ],
-                [
-                    1.4,
-                    1.8,
-                    -1.5
-                ],
-                [
-                    -0.8,
-                    1.9,
-                    -1.1
-                ],
-                [
-                    0.8,
-                    -1.9,
-                    -0.8
-                ],
-                [
-                    -2.8,
-                    0.8,
-                    -2.0
-                ],
-                [
-                    3.3,
-                    -0.8,
-                    -2.2
-                ],
-                [
-                    -1.2,
-                    -1.8,
-                    -1.3
-                ]
-            ];
-            seeds.forEach({
-                "MiniBubbles.useMemo[bubbles]": (p, i)=>arr.push({
-                        pos: p,
-                        scale: 0.08 + i % 4 * 0.045,
-                        speed: 0.6 + i % 5 * 0.12
-                    })
-            }["MiniBubbles.useMemo[bubbles]"]);
-            return arr;
-        }
-    }["MiniBubbles.useMemo[bubbles]"], []);
-    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("group", {
-        children: bubbles.map((b, i)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(Bubble, {
-                position: b.pos,
-                scale: b.scale,
-                speed: b.speed,
-                color: i % 2 === 0 ? "#d9f5ea" : "#aee6cd",
-                distort: 0.15
-            }, i, false, {
-                fileName: "[project]/src/components/3d/HeroScene.tsx",
-                lineNumber: 90,
-                columnNumber: 9
-            }, this))
-    }, void 0, false, {
-        fileName: "[project]/src/components/3d/HeroScene.tsx",
-        lineNumber: 88,
-        columnNumber: 5
-    }, this);
-}
-_s2(MiniBubbles, "f8NB78TGUY/EjBVyU44NqmjwXQY=");
-_c2 = MiniBubbles;
-function Scene() {
-    _s3();
+_c = HeroBubble;
+function Scene({ quality }) {
+    _s1();
     const group = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])(null);
+    const sparkle = useSparkleGeometry();
+    const small = useBubbleMaterial("#d9f5ea", 0.34);
+    const mint = useBubbleMaterial("#c9f1df", 0.36);
+    const high = quality === "high";
+    const base = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useMemo"])({
+        "Scene.useMemo[base]": ()=>high ? new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$core$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Vector3"](0.3, 0.1, 0) : new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$core$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Vector3"](0.9, 1.3, -0.5)
+    }["Scene.useMemo[base]"], [
+        high
+    ]);
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$react$2d$three$2f$fiber$2f$dist$2f$events$2d$e51d7528$2e$esm$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__F__as__useFrame$3e$__["useFrame"])({
         "Scene.useFrame": (state)=>{
-            if (!group.current) return;
-            const mx = state.pointer.x * 0.25;
-            const my = state.pointer.y * 0.15;
-            group.current.rotation.y = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$core$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MathUtils"].lerp(group.current.rotation.y, mx, 0.03);
-            group.current.rotation.x = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$core$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MathUtils"].lerp(group.current.rotation.x, -my, 0.03);
+            const g = group.current;
+            if (!g) return;
+            // mouse parallax (desktop) + scroll depth: as you scroll down, the scene drifts up and turns away
+            const scroll = Math.min(window.scrollY / Math.max(window.innerHeight, 1), 1.2);
+            const mx = state.pointer.x * 0.3;
+            const my = state.pointer.y * 0.18;
+            g.rotation.y = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$core$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MathUtils"].lerp(g.rotation.y, mx + scroll * 0.6, 0.05);
+            g.rotation.x = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$core$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MathUtils"].lerp(g.rotation.x, -my + scroll * 0.25, 0.05);
+            g.position.y = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$core$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MathUtils"].lerp(g.position.y, base.y + scroll * 1.6, 0.08);
+            g.position.z = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$core$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MathUtils"].lerp(g.position.z, base.z - scroll * 1.5, 0.08);
         }
     }["Scene.useFrame"]);
-    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("group", {
-        ref: group,
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {
         children: [
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("ambientLight", {
-                intensity: 0.9
+                intensity: 0.7
             }, void 0, false, {
                 fileName: "[project]/src/components/3d/HeroScene.tsx",
-                lineNumber: 107,
+                lineNumber: 68,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("directionalLight", {
@@ -390,11 +231,10 @@ function Scene() {
                     5,
                     5
                 ],
-                intensity: 1.2,
-                color: "#ffffff"
+                intensity: 1.1
             }, void 0, false, {
                 fileName: "[project]/src/components/3d/HeroScene.tsx",
-                lineNumber: 108,
+                lineNumber: 69,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("pointLight", {
@@ -403,83 +243,152 @@ function Scene() {
                     2,
                     3
                 ],
-                intensity: 18,
+                intensity: 16,
                 color: "#9fe4c6"
             }, void 0, false, {
                 fileName: "[project]/src/components/3d/HeroScene.tsx",
-                lineNumber: 109,
+                lineNumber: 70,
                 columnNumber: 7
             }, this),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("pointLight", {
-                position: [
-                    4,
-                    -2,
-                    2
-                ],
-                intensity: 10,
-                color: "#d7fff0"
-            }, void 0, false, {
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("group", {
+                ref: group,
+                position: base,
+                scale: high ? 1 : 0.72,
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(HeroBubble, {}, void 0, false, {
+                        fileName: "[project]/src/components/3d/HeroScene.tsx",
+                        lineNumber: 72,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$react$2d$three$2f$drei$2f$core$2f$Float$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Float"], {
+                        speed: 1.1,
+                        floatIntensity: 0.8,
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("mesh", {
+                            position: [
+                                -2.2,
+                                0.9,
+                                -0.4
+                            ],
+                            scale: 0.42,
+                            material: mint,
+                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("sphereGeometry", {
+                                args: [
+                                    1,
+                                    48,
+                                    48
+                                ]
+                            }, void 0, false, {
+                                fileName: "[project]/src/components/3d/HeroScene.tsx",
+                                lineNumber: 75,
+                                columnNumber: 13
+                            }, this)
+                        }, void 0, false, {
+                            fileName: "[project]/src/components/3d/HeroScene.tsx",
+                            lineNumber: 74,
+                            columnNumber: 11
+                        }, this)
+                    }, void 0, false, {
+                        fileName: "[project]/src/components/3d/HeroScene.tsx",
+                        lineNumber: 73,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$react$2d$three$2f$drei$2f$core$2f$Float$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Float"], {
+                        speed: 0.9,
+                        floatIntensity: 0.9,
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("mesh", {
+                            position: [
+                                2.4,
+                                -0.6,
+                                -0.6
+                            ],
+                            scale: 0.33,
+                            material: small,
+                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("sphereGeometry", {
+                                args: [
+                                    1,
+                                    48,
+                                    48
+                                ]
+                            }, void 0, false, {
+                                fileName: "[project]/src/components/3d/HeroScene.tsx",
+                                lineNumber: 80,
+                                columnNumber: 13
+                            }, this)
+                        }, void 0, false, {
+                            fileName: "[project]/src/components/3d/HeroScene.tsx",
+                            lineNumber: 79,
+                            columnNumber: 11
+                        }, this)
+                    }, void 0, false, {
+                        fileName: "[project]/src/components/3d/HeroScene.tsx",
+                        lineNumber: 78,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(Sparkle, {
+                        geometry: sparkle,
+                        position: [
+                            1.55,
+                            1.25,
+                            0.6
+                        ],
+                        scale: 0.26,
+                        color: "#5fd3a4"
+                    }, void 0, false, {
+                        fileName: "[project]/src/components/3d/HeroScene.tsx",
+                        lineNumber: 83,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(Sparkle, {
+                        geometry: sparkle,
+                        position: [
+                            -1.6,
+                            -1.15,
+                            0.5
+                        ],
+                        scale: 0.18,
+                        color: "#9fe8c8",
+                        speed: 1.3
+                    }, void 0, false, {
+                        fileName: "[project]/src/components/3d/HeroScene.tsx",
+                        lineNumber: 84,
+                        columnNumber: 9
+                    }, this),
+                    high && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(Sparkle, {
+                        geometry: sparkle,
+                        position: [
+                            2.6,
+                            0.7,
+                            -0.8
+                        ],
+                        scale: 0.13,
+                        color: "#ffffff",
+                        speed: 0.8
+                    }, void 0, false, {
+                        fileName: "[project]/src/components/3d/HeroScene.tsx",
+                        lineNumber: 85,
+                        columnNumber: 18
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(RisingBubbles, {
+                        count: high ? 36 : 14,
+                        area: [
+                            9,
+                            7,
+                            3
+                        ],
+                        material: small
+                    }, void 0, false, {
+                        fileName: "[project]/src/components/3d/HeroScene.tsx",
+                        lineNumber: 86,
+                        columnNumber: 9
+                    }, this)
+                ]
+            }, void 0, true, {
                 fileName: "[project]/src/components/3d/HeroScene.tsx",
-                lineNumber: 110,
-                columnNumber: 7
-            }, this),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(GlassCore, {}, void 0, false, {
-                fileName: "[project]/src/components/3d/HeroScene.tsx",
-                lineNumber: 111,
-                columnNumber: 7
-            }, this),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(MiniBubbles, {}, void 0, false, {
-                fileName: "[project]/src/components/3d/HeroScene.tsx",
-                lineNumber: 112,
-                columnNumber: 7
-            }, this),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(Bubble, {
-                position: [
-                    -2.1,
-                    0.8,
-                    -0.4
-                ],
-                scale: 0.42,
-                speed: 1.1,
-                color: "#c9efe1",
-                distort: 0.28
-            }, void 0, false, {
-                fileName: "[project]/src/components/3d/HeroScene.tsx",
-                lineNumber: 113,
-                columnNumber: 7
-            }, this),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(Bubble, {
-                position: [
-                    2.5,
-                    -0.5,
-                    -0.6
-                ],
-                scale: 0.32,
-                speed: 0.9,
-                color: "#b8e8d3",
-                distort: 0.3
-            }, void 0, false, {
-                fileName: "[project]/src/components/3d/HeroScene.tsx",
-                lineNumber: 114,
-                columnNumber: 7
-            }, this),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(Bubble, {
-                position: [
-                    1.9,
-                    1.4,
-                    -1
-                ],
-                scale: 0.22,
-                speed: 1.3,
-                color: "#e8faf3",
-                distort: 0.2
-            }, void 0, false, {
-                fileName: "[project]/src/components/3d/HeroScene.tsx",
-                lineNumber: 115,
+                lineNumber: 71,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$react$2d$three$2f$drei$2f$core$2f$Sparkles$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Sparkles"], {
-                count: 90,
+                count: high ? 80 : 30,
                 scale: [
                     8,
                     5,
@@ -491,76 +400,56 @@ function Scene() {
                 color: "#9ddfc5"
             }, void 0, false, {
                 fileName: "[project]/src/components/3d/HeroScene.tsx",
-                lineNumber: 116,
+                lineNumber: 88,
                 columnNumber: 7
             }, this),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$react$2d$three$2f$drei$2f$core$2f$ContactShadows$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["ContactShadows"], {
+            high && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$react$2d$three$2f$drei$2f$core$2f$ContactShadows$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["ContactShadows"], {
                 position: [
                     0,
-                    -2.2,
+                    -2.3,
                     0
                 ],
-                opacity: 0.28,
+                opacity: 0.22,
                 scale: 10,
-                blur: 2.2,
+                blur: 2.4,
                 far: 4,
-                color: "#5a8f7a"
+                color: "#5a8f7a",
+                frames: 1
             }, void 0, false, {
                 fileName: "[project]/src/components/3d/HeroScene.tsx",
-                lineNumber: 117,
-                columnNumber: 7
+                lineNumber: 89,
+                columnNumber: 16
             }, this),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$react$2d$three$2f$drei$2f$core$2f$Environment$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Environment"], {
-                preset: "city"
-            }, void 0, false, {
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(StudioEnvironment, {}, void 0, false, {
                 fileName: "[project]/src/components/3d/HeroScene.tsx",
-                lineNumber: 118,
+                lineNumber: 90,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/3d/HeroScene.tsx",
-        lineNumber: 106,
+        lineNumber: 67,
         columnNumber: 5
     }, this);
 }
-_s3(Scene, "wIQ0TzBcBbrr+qLtNjBx4XhJcj0=", false, function() {
+_s1(Scene, "lrYsPEKvCYrloqeyzHtaVTOG6Cw=", false, function() {
     return [
+        useSparkleGeometry,
+        useBubbleMaterial,
+        useBubbleMaterial,
         __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$react$2d$three$2f$fiber$2f$dist$2f$events$2d$e51d7528$2e$esm$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__F__as__useFrame$3e$__["useFrame"]
     ];
 });
-_c3 = Scene;
-function HeroScene() {
-    _s4();
-    const reduced = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$utils$2f$reduced$2d$motion$2f$use$2d$reduced$2d$motion$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useReducedMotion"])();
-    if (reduced) {
-        return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-            className: "absolute inset-0 hero-mesh",
-            children: [
-                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                    className: "absolute right-[10%] top-[20%] h-64 w-64 rounded-full bg-emerald-200/40 blur-3xl"
-                }, void 0, false, {
-                    fileName: "[project]/src/components/3d/HeroScene.tsx",
-                    lineNumber: 128,
-                    columnNumber: 9
-                }, this),
-                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                    className: "absolute right-[25%] top-[35%] h-40 w-40 rounded-full bg-white/70 blur-2xl"
-                }, void 0, false, {
-                    fileName: "[project]/src/components/3d/HeroScene.tsx",
-                    lineNumber: 129,
-                    columnNumber: 9
-                }, this)
-            ]
-        }, void 0, true, {
-            fileName: "[project]/src/components/3d/HeroScene.tsx",
-            lineNumber: 127,
-            columnNumber: 7
-        }, this);
-    }
+_c1 = Scene;
+function HeroScene({ quality = "high" }) {
+    _s2();
+    const [ref, visible] = useOnScreen();
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+        ref: ref,
         className: "absolute inset-0",
+        "aria-hidden": "true",
         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$react$2d$three$2f$fiber$2f$dist$2f$react$2d$three$2d$fiber$2e$esm$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["Canvas"], {
+            frameloop: visible ? "always" : "never",
             camera: {
                 position: [
                     0,
@@ -569,46 +458,49 @@ function HeroScene() {
                 ],
                 fov: 45
             },
-            dpr: [
+            dpr: quality === "high" ? [
                 1,
-                1.8
+                1.75
+            ] : [
+                1,
+                1.25
             ],
             gl: {
-                antialias: true,
+                antialias: quality === "high",
                 alpha: true,
                 powerPreference: "high-performance"
             },
             style: {
                 background: "transparent"
             },
-            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(Scene, {}, void 0, false, {
+            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(Scene, {
+                quality: quality
+            }, void 0, false, {
                 fileName: "[project]/src/components/3d/HeroScene.tsx",
-                lineNumber: 141,
+                lineNumber: 106,
                 columnNumber: 9
             }, this)
         }, void 0, false, {
             fileName: "[project]/src/components/3d/HeroScene.tsx",
-            lineNumber: 135,
+            lineNumber: 99,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/src/components/3d/HeroScene.tsx",
-        lineNumber: 134,
+        lineNumber: 98,
         columnNumber: 5
     }, this);
 }
-_s4(HeroScene, "/JSVQSdN2dVjcj5yyuX/KnOybKE=", false, function() {
+_s2(HeroScene, "4wljZ43KMAODUc5OLAByhiUmu3A=", false, function() {
     return [
-        __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$utils$2f$reduced$2d$motion$2f$use$2d$reduced$2d$motion$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useReducedMotion"]
+        useOnScreen
     ];
 });
-_c4 = HeroScene;
-var _c, _c1, _c2, _c3, _c4;
-__turbopack_context__.k.register(_c, "Bubble");
-__turbopack_context__.k.register(_c1, "GlassCore");
-__turbopack_context__.k.register(_c2, "MiniBubbles");
-__turbopack_context__.k.register(_c3, "Scene");
-__turbopack_context__.k.register(_c4, "HeroScene");
+_c2 = HeroScene;
+var _c, _c1, _c2;
+__turbopack_context__.k.register(_c, "HeroBubble");
+__turbopack_context__.k.register(_c1, "Scene");
+__turbopack_context__.k.register(_c2, "HeroScene");
 if (typeof globalThis.$RefreshHelpers$ === 'object' && globalThis.$RefreshHelpers !== null) {
     __turbopack_context__.k.registerExports(__turbopack_context__.m, globalThis.$RefreshHelpers$);
 }

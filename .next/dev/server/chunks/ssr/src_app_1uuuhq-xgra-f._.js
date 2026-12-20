@@ -21,7 +21,7 @@ async function __TURBOPACK__default__export__(props) {
         const data = {
             alt: imageMetadata.alt,
             type: imageMetadata.contentType || 'image/png',
-            url: imageUrl + (idParam ? '/' + idParam : '') + '?' + "adab6f9e3ade9e56"
+            url: imageUrl + (idParam ? '/' + idParam : '') + '?' + "a47ae187128bb5d8"
         };
         const { size } = imageMetadata;
         if (size) {
@@ -51,7 +51,7 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$og$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/og.js [app-rsc] (ecmascript)");
 ;
 ;
-const alt = "MK Bloom Enterprise - Professional Cleaning Services in Kuala Lumpur";
+const alt = "Crystal Touch Cleaning Services - Professional Cleaning Services in Kuala Lumpur";
 const size = {
     width: 1200,
     height: 630
@@ -149,7 +149,7 @@ function OgImage() {
                                             color: "#12201a",
                                             lineHeight: 1.1
                                         },
-                                        children: "MK Bloom Enterprise"
+                                        children: "Crystal Touch Cleaning Services"
                                     }, void 0, false, {
                                         fileName: "[project]/src/app/opengraph-image.tsx",
                                         lineNumber: 27,

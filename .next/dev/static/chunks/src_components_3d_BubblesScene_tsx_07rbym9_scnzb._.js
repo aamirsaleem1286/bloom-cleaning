@@ -11,152 +11,77 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$react$2d$t
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$react$2d$three$2f$fiber$2f$dist$2f$events$2d$e51d7528$2e$esm$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__F__as__useFrame$3e$__ = __turbopack_context__.i("[project]/node_modules/@react-three/fiber/dist/events-e51d7528.esm.js [app-client] (ecmascript) <export F as useFrame>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$react$2d$three$2f$drei$2f$core$2f$Float$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/@react-three/drei/core/Float.js [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$react$2d$three$2f$drei$2f$core$2f$Sparkles$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/@react-three/drei/core/Sparkles.js [app-client] (ecmascript)");
-var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$react$2d$three$2f$drei$2f$core$2f$MeshDistortMaterial$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/@react-three/drei/core/MeshDistortMaterial.js [app-client] (ecmascript)");
-var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$react$2d$three$2f$drei$2f$core$2f$Environment$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/@react-three/drei/core/Environment.js [app-client] (ecmascript)");
-var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$utils$2f$reduced$2d$motion$2f$use$2d$reduced$2d$motion$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/framer-motion/dist/es/utils/reduced-motion/use-reduced-motion.mjs [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$core$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/three/build/three.core.js [app-client] (ecmascript)");
+(()=>{
+    const e = new Error("Cannot find module './shared'");
+    e.code = 'MODULE_NOT_FOUND';
+    throw e;
+})();
 ;
-var _s = __turbopack_context__.k.signature(), _s1 = __turbopack_context__.k.signature(), _s2 = __turbopack_context__.k.signature();
+var _s = __turbopack_context__.k.signature(), _s1 = __turbopack_context__.k.signature();
 "use client";
 ;
 ;
 ;
 ;
-function FloatingBubble({ p, s, c }) {
+;
+const BIG = [
+    {
+        p: [
+            -1.9,
+            0.5,
+            0
+        ],
+        s: 0.95
+    },
+    {
+        p: [
+            1.9,
+            -0.5,
+            -0.5
+        ],
+        s: 0.72
+    },
+    {
+        p: [
+            0.3,
+            1.3,
+            -1
+        ],
+        s: 0.45
+    },
+    {
+        p: [
+            -0.6,
+            -1.2,
+            -0.3
+        ],
+        s: 0.36
+    }
+];
+function BScene({ quality }) {
     _s();
-    const ref = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])(null);
-    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$react$2d$three$2f$fiber$2f$dist$2f$events$2d$e51d7528$2e$esm$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__F__as__useFrame$3e$__["useFrame"])({
-        "FloatingBubble.useFrame": (state)=>{
-            if (!ref.current) return;
-            ref.current.position.y = p[1] + Math.sin(state.clock.elapsedTime * 0.6 + p[0] * 1.3) * 0.25;
-            ref.current.position.x = p[0] + Math.cos(state.clock.elapsedTime * 0.25 + p[1]) * 0.08;
-        }
-    }["FloatingBubble.useFrame"]);
-    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$react$2d$three$2f$drei$2f$core$2f$Float$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Float"], {
-        speed: 1.2,
-        rotationIntensity: 0.3,
-        floatIntensity: 0.5,
-        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("mesh", {
-            ref: ref,
-            position: p,
-            scale: s,
-            children: [
-                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("sphereGeometry", {
-                    args: [
-                        1,
-                        48,
-                        48
-                    ]
-                }, void 0, false, {
-                    fileName: "[project]/src/components/3d/BubblesScene.tsx",
-                    lineNumber: 19,
-                    columnNumber: 9
-                }, this),
-                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$react$2d$three$2f$drei$2f$core$2f$MeshDistortMaterial$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MeshDistortMaterial"], {
-                    color: c,
-                    transparent: true,
-                    opacity: 0.45,
-                    roughness: 0.05,
-                    metalness: 0.1,
-                    distort: 0.2,
-                    speed: 1.5
-                }, void 0, false, {
-                    fileName: "[project]/src/components/3d/BubblesScene.tsx",
-                    lineNumber: 20,
-                    columnNumber: 9
-                }, this)
-            ]
-        }, void 0, true, {
-            fileName: "[project]/src/components/3d/BubblesScene.tsx",
-            lineNumber: 18,
-            columnNumber: 7
-        }, this)
-    }, void 0, false, {
-        fileName: "[project]/src/components/3d/BubblesScene.tsx",
-        lineNumber: 17,
-        columnNumber: 5
-    }, this);
-}
-_s(FloatingBubble, "8QVLrcMdYxPUkj6ry5zpyt6J6X8=", false, function() {
-    return [
-        __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$react$2d$three$2f$fiber$2f$dist$2f$events$2d$e51d7528$2e$esm$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__F__as__useFrame$3e$__["useFrame"]
-    ];
-});
-_c = FloatingBubble;
-function BScene() {
-    _s1();
     const group = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])(null);
-    const items = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useMemo"])({
-        "BScene.useMemo[items]": ()=>[
-                {
-                    p: [
-                        -2.2,
-                        0.6,
-                        0
-                    ],
-                    s: 0.9,
-                    c: "#bfead8"
-                },
-                {
-                    p: [
-                        2.1,
-                        -0.4,
-                        -0.5
-                    ],
-                    s: 0.7,
-                    c: "#d4f3e7"
-                },
-                {
-                    p: [
-                        0.2,
-                        1.2,
-                        -1
-                    ],
-                    s: 0.45,
-                    c: "#a9e2ca"
-                },
-                {
-                    p: [
-                        -0.8,
-                        -1.1,
-                        -0.3
-                    ],
-                    s: 0.35,
-                    c: "#e6faf3"
-                },
-                {
-                    p: [
-                        2.8,
-                        1.0,
-                        -1.2
-                    ],
-                    s: 0.28,
-                    c: "#c8ecde"
-                },
-                {
-                    p: [
-                        -2.8,
-                        -0.8,
-                        -1.1
-                    ],
-                    s: 0.3,
-                    c: "#dff7ee"
-                }
-            ]
-    }["BScene.useMemo[items]"], []);
+    const shell = useBubbleMaterial("#d6f5e8", 0.42);
+    const mint = useBubbleMaterial("#a9e2ca", 0.36);
+    const sparkle = useSparkleGeometry();
+    const high = quality === "high";
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$react$2d$three$2f$fiber$2f$dist$2f$events$2d$e51d7528$2e$esm$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__F__as__useFrame$3e$__["useFrame"])({
         "BScene.useFrame": (state)=>{
-            if (!group.current) return;
-            group.current.rotation.y = Math.sin(state.clock.elapsedTime * 0.12) * 0.12;
+            const g = group.current;
+            if (!g) return;
+            const t = state.clock.elapsedTime;
+            g.rotation.y = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$core$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MathUtils"].lerp(g.rotation.y, Math.sin(t * 0.12) * 0.15 + state.pointer.x * 0.25, 0.05);
+            g.rotation.x = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$core$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MathUtils"].lerp(g.rotation.x, -state.pointer.y * 0.15, 0.05);
         }
     }["BScene.useFrame"]);
-    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("group", {
-        ref: group,
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {
         children: [
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("ambientLight", {
-                intensity: 1
+                intensity: 0.8
             }, void 0, false, {
                 fileName: "[project]/src/components/3d/BubblesScene.tsx",
-                lineNumber: 42,
+                lineNumber: 33,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("directionalLight", {
@@ -168,7 +93,7 @@ function BScene() {
                 intensity: 1.1
             }, void 0, false, {
                 fileName: "[project]/src/components/3d/BubblesScene.tsx",
-                lineNumber: 43,
+                lineNumber: 34,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("pointLight", {
@@ -181,20 +106,93 @@ function BScene() {
                 color: "#9fe4c6"
             }, void 0, false, {
                 fileName: "[project]/src/components/3d/BubblesScene.tsx",
-                lineNumber: 44,
+                lineNumber: 35,
                 columnNumber: 7
             }, this),
-            items.map((it, i)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(FloatingBubble, {
-                    p: it.p,
-                    s: it.s,
-                    c: it.c
-                }, i, false, {
-                    fileName: "[project]/src/components/3d/BubblesScene.tsx",
-                    lineNumber: 45,
-                    columnNumber: 29
-                }, this)),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("group", {
+                ref: group,
+                children: [
+                    BIG.map((b, i)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$react$2d$three$2f$drei$2f$core$2f$Float$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Float"], {
+                            speed: 1 + i * 0.15,
+                            rotationIntensity: 0.3,
+                            floatIntensity: 0.6,
+                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("mesh", {
+                                position: b.p,
+                                scale: b.s,
+                                material: i % 2 ? mint : shell,
+                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("sphereGeometry", {
+                                    args: [
+                                        1,
+                                        high ? 64 : 32,
+                                        high ? 64 : 32
+                                    ]
+                                }, void 0, false, {
+                                    fileName: "[project]/src/components/3d/BubblesScene.tsx",
+                                    lineNumber: 40,
+                                    columnNumber: 15
+                                }, this)
+                            }, void 0, false, {
+                                fileName: "[project]/src/components/3d/BubblesScene.tsx",
+                                lineNumber: 39,
+                                columnNumber: 13
+                            }, this)
+                        }, i, false, {
+                            fileName: "[project]/src/components/3d/BubblesScene.tsx",
+                            lineNumber: 38,
+                            columnNumber: 11
+                        }, this)),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(Sparkle, {
+                        geometry: sparkle,
+                        position: [
+                            0.9,
+                            0.2,
+                            0.8
+                        ],
+                        scale: 0.24,
+                        color: "#5fd3a4"
+                    }, void 0, false, {
+                        fileName: "[project]/src/components/3d/BubblesScene.tsx",
+                        lineNumber: 44,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(Sparkle, {
+                        geometry: sparkle,
+                        position: [
+                            -2.4,
+                            -1.3,
+                            0.4
+                        ],
+                        scale: 0.15,
+                        color: "#ffffff",
+                        speed: 1.2
+                    }, void 0, false, {
+                        fileName: "[project]/src/components/3d/BubblesScene.tsx",
+                        lineNumber: 45,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(RisingBubbles, {
+                        count: high ? 26 : 10,
+                        area: [
+                            7,
+                            5,
+                            2
+                        ],
+                        material: mint,
+                        maxScale: 0.16,
+                        speed: 0.3
+                    }, void 0, false, {
+                        fileName: "[project]/src/components/3d/BubblesScene.tsx",
+                        lineNumber: 46,
+                        columnNumber: 9
+                    }, this)
+                ]
+            }, void 0, true, {
+                fileName: "[project]/src/components/3d/BubblesScene.tsx",
+                lineNumber: 36,
+                columnNumber: 7
+            }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$react$2d$three$2f$drei$2f$core$2f$Sparkles$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Sparkles"], {
-                count: 70,
+                count: high ? 60 : 24,
                 scale: [
                     7,
                     4,
@@ -206,42 +204,39 @@ function BScene() {
                 color: "#a7e2c9"
             }, void 0, false, {
                 fileName: "[project]/src/components/3d/BubblesScene.tsx",
-                lineNumber: 46,
+                lineNumber: 48,
                 columnNumber: 7
             }, this),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$react$2d$three$2f$drei$2f$core$2f$Environment$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Environment"], {
-                preset: "city"
-            }, void 0, false, {
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(StudioEnvironment, {}, void 0, false, {
                 fileName: "[project]/src/components/3d/BubblesScene.tsx",
-                lineNumber: 47,
+                lineNumber: 49,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/3d/BubblesScene.tsx",
-        lineNumber: 41,
+        lineNumber: 32,
         columnNumber: 5
     }, this);
 }
-_s1(BScene, "+awVW7ATGBSXmj2H2picqwc02vQ=", false, function() {
+_s(BScene, "f7m1WiCCSeJTs5D3rjtaMHqnII4=", false, function() {
     return [
+        useBubbleMaterial,
+        useBubbleMaterial,
+        useSparkleGeometry,
         __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$react$2d$three$2f$fiber$2f$dist$2f$events$2d$e51d7528$2e$esm$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__F__as__useFrame$3e$__["useFrame"]
     ];
 });
-_c1 = BScene;
-function BubblesScene() {
-    _s2();
-    const reduced = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$utils$2f$reduced$2d$motion$2f$use$2d$reduced$2d$motion$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useReducedMotion"])();
-    if (reduced) return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-        className: "absolute inset-0 bg-gradient-to-br from-emerald-50 to-white"
-    }, void 0, false, {
-        fileName: "[project]/src/components/3d/BubblesScene.tsx",
-        lineNumber: 54,
-        columnNumber: 23
-    }, this);
+_c = BScene;
+function BubblesScene({ quality = "high" }) {
+    _s1();
+    const [ref, visible] = useOnScreen();
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+        ref: ref,
         className: "absolute inset-0",
+        "aria-hidden": "true",
         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$react$2d$three$2f$fiber$2f$dist$2f$react$2d$three$2d$fiber$2e$esm$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["Canvas"], {
+            frameloop: visible ? "always" : "never",
             camera: {
                 position: [
                     0,
@@ -250,40 +245,44 @@ function BubblesScene() {
                 ],
                 fov: 45
             },
-            dpr: [
+            dpr: quality === "high" ? [
                 1,
                 1.5
+            ] : [
+                1,
+                1.25
             ],
             gl: {
-                antialias: true,
+                antialias: quality === "high",
                 alpha: true
             },
-            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(BScene, {}, void 0, false, {
+            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(BScene, {
+                quality: quality
+            }, void 0, false, {
                 fileName: "[project]/src/components/3d/BubblesScene.tsx",
-                lineNumber: 58,
+                lineNumber: 64,
                 columnNumber: 9
             }, this)
         }, void 0, false, {
             fileName: "[project]/src/components/3d/BubblesScene.tsx",
-            lineNumber: 57,
+            lineNumber: 58,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/src/components/3d/BubblesScene.tsx",
-        lineNumber: 56,
+        lineNumber: 57,
         columnNumber: 5
     }, this);
 }
-_s2(BubblesScene, "/JSVQSdN2dVjcj5yyuX/KnOybKE=", false, function() {
+_s1(BubblesScene, "4wljZ43KMAODUc5OLAByhiUmu3A=", false, function() {
     return [
-        __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$utils$2f$reduced$2d$motion$2f$use$2d$reduced$2d$motion$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useReducedMotion"]
+        useOnScreen
     ];
 });
-_c2 = BubblesScene;
-var _c, _c1, _c2;
-__turbopack_context__.k.register(_c, "FloatingBubble");
-__turbopack_context__.k.register(_c1, "BScene");
-__turbopack_context__.k.register(_c2, "BubblesScene");
+_c1 = BubblesScene;
+var _c, _c1;
+__turbopack_context__.k.register(_c, "BScene");
+__turbopack_context__.k.register(_c1, "BubblesScene");
 if (typeof globalThis.$RefreshHelpers$ === 'object' && globalThis.$RefreshHelpers !== null) {
     __turbopack_context__.k.registerExports(__turbopack_context__.m, globalThis.$RefreshHelpers$);
 }

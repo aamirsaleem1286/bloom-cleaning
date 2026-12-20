@@ -17,7 +17,7 @@ export function Footer() {
                 <Sparkles className="h-5 w-5" />
               </span>
               <span className="leading-none">
-                <span className="block font-display text-2xl tracking-tight">MK <span className="text-emerald-300">Bloom</span></span>
+                <span className="block font-display text-2xl tracking-tight">Crystal <span className="text-emerald-300">Touch</span></span>
                 <span className="block text-[10px] font-semibold tracking-[0.22em] uppercase text-white/50 mt-1">Cleaning Services</span>
               </span>
             </Link>
@@ -99,7 +99,7 @@ export function Footer() {
         </div>
 
         <div className="border-t border-white/10 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-white/45">
-          <p>© {new Date().getFullYear()} {siteConfig.name}. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} {siteConfig.name} ({siteConfig.ssmNo}). All rights reserved.</p>
           <p className="text-white/35">Kuala Lumpur, Malaysia</p>
         </div>
       </div>

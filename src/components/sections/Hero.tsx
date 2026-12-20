@@ -16,6 +16,16 @@ export function Hero() {
           animate: { opacity: 1, y: 0 },
           transition: { duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] as const },
         };
+  // headline lines swing up in 3D, like a card being turned toward you
+  const line = (delay: number) =>
+    reduce
+      ? {}
+      : {
+          initial: { opacity: 0, rotateX: -80, y: 30 },
+          animate: { opacity: 1, rotateX: 0, y: 0 },
+          transition: { duration: 1.1, delay, ease: [0.22, 1, 0.36, 1] as const },
+          style: { transformOrigin: "50% 100%", display: "block" },
+        };
 
   return (
     <section className="relative min-h-[100svh] flex items-center overflow-hidden pt-28 pb-16 hero-mesh">
@@ -36,10 +46,10 @@ export function Hero() {
             <span className="text-xs font-semibold tracking-wide text-brand-dark uppercase">Trusted Cleaning in Kuala Lumpur</span>
           </motion.div>
 
-          <motion.h1 {...anim(0.1)} className="mt-7 font-display text-4xl sm:text-5xl lg:text-6xl xl:text-[4.25rem] leading-[1.06] tracking-tight text-foreground text-balance">
-            A cleaner space,
-            <span className="block text-brand">a brighter day.</span>
-          </motion.h1>
+          <h1 className="mt-7 font-display text-4xl sm:text-5xl lg:text-6xl xl:text-[4.25rem] leading-[1.06] tracking-tight text-foreground text-balance [perspective:900px]">
+            <motion.span {...line(0.1)} className="block">A cleaner space,</motion.span>
+            <motion.span {...line(0.25)} className="block text-brand">a brighter day.</motion.span>
+          </h1>
 
           <motion.p {...anim(0.2)} className="mt-6 text-lg sm:text-xl leading-relaxed text-muted max-w-xl">
             {siteConfig.tagline} Professional home and office cleaning across Kuala Lumpur, delivered with care, eco-friendly products, and a satisfaction guarantee.
@@ -49,7 +59,7 @@ export function Hero() {
             <Button href="/contact#quote" size="lg">
               Get Free Quote <ArrowRight className="h-4 w-4" />
             </Button>
-            <Button href={siteConfig.whatsapp + "?text=" + encodeURIComponent("Hi MK Bloom Enterprise, I would like to book a cleaning service.")} variant="outline" size="lg" external>
+            <Button href={siteConfig.whatsapp + "?text=" + encodeURIComponent("Hi Crystal Touch Cleaning Services, I would like to book a cleaning service.")} variant="outline" size="lg" external>
               Book via WhatsApp
             </Button>
           </motion.div>

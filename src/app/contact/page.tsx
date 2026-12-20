@@ -9,12 +9,12 @@ import { images } from "@/config/images";
 
 export const metadata: Metadata = {
   title: "Contact Us",
-  description: "Contact MK Bloom Enterprise for professional cleaning services in Kuala Lumpur. Call, WhatsApp, or request a free quote online.",
+  description: "Contact Crystal Touch Cleaning Services for professional cleaning services in Kuala Lumpur. Call, WhatsApp, or request a free quote online.",
   alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {
-  const whatsappMsg = encodeURIComponent("Hi MK Bloom Enterprise, I would like to enquire about your cleaning services.");
+  const whatsappMsg = encodeURIComponent("Hi Crystal Touch Cleaning Services, I would like to enquire about your cleaning services.");
   return (
     <>
       <PageHero
@@ -87,8 +87,8 @@ export default function ContactPage() {
 
               <div className="mt-8 rounded-3xl overflow-hidden border border-line h-[280px] bg-[#eef6f2] relative">
                 <iframe
-                  title="MK Bloom Enterprise service area - Kuala Lumpur"
-                  src="https://www.google.com/maps?q=Kuala+Lumpur,+Malaysia&z=11&output=embed"
+                  title="Crystal Touch Cleaning Services service area - Kuala Lumpur"
+                  src={`https://www.google.com/maps?q=${encodeURIComponent(siteConfig.address.mapQuery)}&z=15&output=embed`}
                   className="absolute inset-0 w-full h-full"
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"

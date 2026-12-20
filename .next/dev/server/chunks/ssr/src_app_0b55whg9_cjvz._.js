@@ -20,7 +20,7 @@ async function __TURBOPACK__default__export__(props) {
         const data = {
             alt: imageMetadata.alt,
             type: imageMetadata.contentType || 'image/png',
-            url: imageUrl + (idParam ? '/' + idParam : '') + '?' + "650bd02596d503f2"
+            url: imageUrl + (idParam ? '/' + idParam : '') + '?' + "b67cf3502d039a0c"
         };
         const { size } = imageMetadata;
         if (size) {

@@ -44,12 +44,12 @@ export function Navbar() {
           "flex items-center justify-between gap-4 rounded-2xl px-4 sm:px-6 transition-all duration-300",
           scrolled ? "bg-white/90 backdrop-blur-xl shadow-[0_8px_30px_rgba(18,32,26,0.08)] border border-line/70 py-3" : "bg-white/60 backdrop-blur-md border border-white/60 py-3"
         )}>
-          <Link href="/" className="flex items-center gap-3 group" aria-label="MK Bloom Enterprise home">
+          <Link href="/" className="flex items-center gap-3 group" aria-label="Crystal Touch Cleaning Services home">
             <span className="relative flex h-11 w-11 items-center justify-center rounded-xl bg-brand text-white shadow-lg shadow-brand/25 transition-transform duration-300 group-hover:scale-105">
               <Sparkles className="h-5 w-5" />
             </span>
             <span className="leading-none">
-              <span className="block font-display text-xl tracking-tight text-foreground">MK <span className="text-brand">Bloom</span></span>
+              <span className="block font-display text-xl tracking-tight text-foreground">Crystal <span className="text-brand">Touch</span></span>
               <span className="block text-[10px] font-semibold tracking-[0.22em] uppercase text-muted mt-1">Cleaning Services</span>
             </span>
           </Link>

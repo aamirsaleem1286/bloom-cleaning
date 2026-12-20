@@ -531,7 +531,7 @@ const metadata = {
         "mattress cleaning",
         "post renovation cleaning",
         "move in move out cleaning",
-        "MK Bloom Enterprise"
+        "Crystal Touch Cleaning Services"
     ],
     alternates: {
         canonical: "/"
@@ -548,7 +548,7 @@ const metadata = {
                 url: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?q=80&w=1200&auto=format&fit=crop",
                 width: 1200,
                 height: 630,
-                alt: "MK Bloom Enterprise professional cleaning services"
+                alt: "Crystal Touch Cleaning Services professional cleaning services"
             }
         ]
     },
@@ -578,6 +578,8 @@ function RootLayout({ children }) {
         email: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$config$2f$site$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["siteConfig"].email,
         address: {
             "@type": "PostalAddress",
+            streetAddress: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$config$2f$site$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["siteConfig"].address.street,
+            postalCode: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$config$2f$site$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["siteConfig"].address.postcode,
             addressLocality: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$config$2f$site$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["siteConfig"].address.locality,
             addressRegion: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$config$2f$site$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["siteConfig"].address.region,
             addressCountry: "MY"
@@ -615,12 +617,12 @@ function RootLayout({ children }) {
                     }
                 }, void 0, false, {
                     fileName: "[project]/src/app/layout.tsx",
-                    lineNumber: 104,
+                    lineNumber: 106,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$layout$2f$Navbar$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["Navbar"], {}, void 0, false, {
                     fileName: "[project]/src/app/layout.tsx",
-                    lineNumber: 108,
+                    lineNumber: 110,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("main", {
@@ -628,28 +630,28 @@ function RootLayout({ children }) {
                     children: children
                 }, void 0, false, {
                     fileName: "[project]/src/app/layout.tsx",
-                    lineNumber: 109,
+                    lineNumber: 111,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$layout$2f$Footer$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["Footer"], {}, void 0, false, {
                     fileName: "[project]/src/app/layout.tsx",
-                    lineNumber: 110,
+                    lineNumber: 112,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$layout$2f$WhatsAppFloat$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["WhatsAppFloat"], {}, void 0, false, {
                     fileName: "[project]/src/app/layout.tsx",
-                    lineNumber: 111,
+                    lineNumber: 113,
                     columnNumber: 9
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/src/app/layout.tsx",
-            lineNumber: 103,
+            lineNumber: 105,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/src/app/layout.tsx",
-        lineNumber: 102,
+        lineNumber: 104,
         columnNumber: 5
     }, this);
 }
@@ -733,14 +735,14 @@ function Footer() {
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                         className: "block font-display text-2xl tracking-tight",
                                                         children: [
-                                                            "MK ",
+                                                            "Crystal ",
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                                 className: "text-emerald-300",
-                                                                children: "Bloom"
+                                                                children: "Touch"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/layout/Footer.tsx",
                                                                 lineNumber: 20,
-                                                                columnNumber: 81
+                                                                columnNumber: 86
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
@@ -1154,7 +1156,9 @@ function Footer() {
                                     new Date().getFullYear(),
                                     " ",
                                     __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$config$2f$site$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["siteConfig"].name,
-                                    ". All rights reserved."
+                                    " (",
+                                    __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$config$2f$site$2e$ts__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["siteConfig"].ssmNo,
+                                    "). All rights reserved."
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/layout/Footer.tsx",
@@ -1240,22 +1244,26 @@ __turbopack_context__.s([
     ()=>siteConfig
 ]);
 const siteConfig = {
-    name: "MK Bloom Enterprise",
-    shortName: "MK Bloom",
-    legalName: "MK Bloom Enterprise",
+    name: "Crystal Touch Cleaning Services",
+    shortName: "Crystal Touch",
+    legalName: "Crystal Touch Cleaning Services",
+    ssmNo: "202603315476 (AS0525596-M)",
     tagline: "Sparkling Spaces, Effortlessly Fresh.",
-    description: "Professional home and commercial cleaning services in Kuala Lumpur, Malaysia. MK Bloom Enterprise delivers reliable, eco-friendly cleaning for homes, offices, and post-renovation spaces.",
+    description: "Professional home and commercial cleaning services in Kuala Lumpur, Malaysia. Crystal Touch Cleaning Services delivers reliable deep cleaning, normal cleaning, air-conditioning cleaning, and paint repair & decorating for homes, offices, and post-renovation spaces.",
     url: "https://mkbloomcleaning.com",
-    phone: "+60 11-6083 6781",
-    phoneHref: "tel:+601160836781",
-    whatsapp: "https://wa.me/601160836781",
-    email: "info@mkbloomcleaning.com",
-    emailHref: "mailto:info@mkbloomcleaning.com",
+    phone: "+60 13-855 1082",
+    phoneHref: "tel:+60138551082",
+    whatsapp: "https://wa.me/60138551082",
+    email: "kingsulaiman2@gmail.com",
+    emailHref: "mailto:kingsulaiman2@gmail.com",
     address: {
+        street: "A25-03A, Vista Sentul Residences, Jalan Sinar Sentul",
+        postcode: "51100",
         locality: "Kuala Lumpur",
-        region: "Kuala Lumpur",
+        region: "Wilayah Persekutuan Kuala Lumpur",
         country: "Malaysia",
-        full: "Kuala Lumpur, Malaysia"
+        full: "A25-03A, Vista Sentul Residences, Jalan Sinar Sentul, 51100 Kuala Lumpur, Malaysia",
+        mapQuery: "Vista Sentul Residences, Jalan Sinar Sentul, 51100 Kuala Lumpur"
     },
     hours: "Monday–Sunday, 9 AM–6 PM",
     hoursStructured: "Mo-Su 09:00-18:00",
@@ -1481,6 +1489,48 @@ const services = [
             "Landlords",
             "Home buyers",
             "Property managers"
+        ]
+    },
+    {
+        slug: "air-conditioning-cleaning",
+        name: "Air-Conditioning Cleaning",
+        short: "Aircon servicing and cleaning for cooler air, lower bills, and a healthier home.",
+        description: "Dirty aircon units blow dust and bacteria into your room and work harder than they should. Our team cleans filters, coils, and drain trays so your air-conditioner runs cool, quiet, and efficiently.",
+        image: "https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1600&auto=format&fit=crop",
+        icon: "wind",
+        features: [
+            "Filter washing and dust removal",
+            "Coil and fan blower cleaning",
+            "Drain tray and pipe flushing",
+            "Check for leaks and water dripping",
+            "Wall-mounted and cassette units"
+        ],
+        idealFor: [
+            "Homes & condos",
+            "Offices",
+            "Shops",
+            "Rental units"
+        ]
+    },
+    {
+        slug: "paint-repair-decorating",
+        name: "Paint Repair & Decorating",
+        short: "Touch-up painting, wall repairs, and decorating to make your space look brand new.",
+        description: "Scuffed walls, stains, and small cracks make a clean home look tired. We repair and repaint walls and give your space a fresh, decorated finish, ideal before moving in or handing over a property.",
+        image: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=1600&auto=format&fit=crop",
+        icon: "paintroller",
+        features: [
+            "Wall patching and crack repair",
+            "Touch-up and full-wall painting",
+            "Stain and mark cover-up",
+            "Simple decorating and finishing",
+            "Clean-up after the job"
+        ],
+        idealFor: [
+            "Move-in / move-out",
+            "Rental handovers",
+            "Offices",
+            "Home refresh"
         ]
     }
 ];

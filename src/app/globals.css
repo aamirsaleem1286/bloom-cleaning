@@ -87,6 +87,20 @@ body {
   100% { transform: translateX(-50%); }
 }
 .animate-float { animation: floatY 6s ease-in-out infinite; }
+
+/* Pieces inside a <Tilt> card that float a little toward the viewer */
+.tilt-3d { transform-style: preserve-3d; }
+/* pieces stay flat (crisp text) at rest and lift forward only while the card is hovered */
+.tilt-pop, .tilt-pop-sm { transform: translateZ(0); transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+.tilt-3d:hover .tilt-pop { transform: translateZ(36px); }
+.tilt-3d:hover .tilt-pop-sm { transform: translateZ(18px); }
+
+/* Slow 3D orbit for decorative glass cards */
+@keyframes orbit3d {
+  0%,100% { transform: perspective(900px) rotateX(6deg) rotateY(-8deg) translateY(0); }
+  50% { transform: perspective(900px) rotateX(-4deg) rotateY(8deg) translateY(-10px); }
+}
+.animate-orbit3d { animation: orbit3d 9s ease-in-out infinite; }
 .animate-marquee { animation: marquee 28s linear infinite; }
 
 @media (prefers-reduced-motion: reduce) {

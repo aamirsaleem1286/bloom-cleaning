@@ -6,22 +6,46 @@ import { useSyncExternalStore } from "react";
 const HeroScene = dynamic(() => import("./HeroScene"), { ssr: false, loading: () => <div className="absolute inset-0 hero-mesh" /> });
 const BubblesScene = dynamic(() => import("./BubblesScene"), { ssr: false, loading: () => <div className="absolute inset-0 bg-gradient-to-br from-emerald-50 to-white" /> });
 
+type Mode = "off" | "low" | "high";
+
 function subscribe(cb: () => void) {
   window.addEventListener("resize", cb);
-  return () => window.removeEventListener("resize", cb);
+  const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+  mq.addEventListener("change", cb);
+  return () => {
+    window.removeEventListener("resize", cb);
+    mq.removeEventListener("change", cb);
+  };
 }
 
-function useShow3d() {
-  return useSyncExternalStore(
+let webgl: boolean | null = null;
+function hasWebGL() {
+  if (webgl === null) {
+    try {
+      const c = document.createElement("canvas");
+      webgl = !!(c.getContext("webgl2") || c.getContext("webgl"));
+    } catch {
+      webgl = false;
+    }
+  }
+  return webgl;
+}
+
+/** "high" on desktop, a lighter "low" version on phones/tablets, "off" for reduced-motion users or no WebGL. */
+function useSceneMode(): Mode {
+  return useSyncExternalStore<Mode>(
     subscribe,
-    () => !window.matchMedia("(max-width: 768px)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-    () => false
+    () => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !hasWebGL()) return "off";
+      return window.matchMedia("(max-width: 768px)").matches ? "low" : "high";
+    },
+    () => "off"
   );
 }
 
 export function HeroSceneWrapper() {
-  const show3d = useShow3d();
-  if (!show3d) {
+  const mode = useSceneMode();
+  if (mode === "off") {
     return (
       <div className="absolute inset-0 hero-mesh">
         <div className="absolute right-[8%] top-[18%] h-72 w-72 rounded-full bg-emerald-200/50 blur-3xl animate-float" />
@@ -46,12 +70,12 @@ export function HeroSceneWrapper() {
       </div>
     );
   }
-  return <HeroScene />;
+  return <HeroScene quality={mode} />;
 }
 
 export function BubblesSceneWrapper() {
-  const show3d = useShow3d();
-  if (!show3d) {
+  const mode = useSceneMode();
+  if (mode === "off") {
     return (
       <div className="absolute inset-0 bg-gradient-to-br from-[#eef8f4] via-[#f7fcfa] to-[#e8f5ef]">
         <div className="absolute top-10 right-10 h-48 w-48 rounded-full bg-emerald-200/40 blur-3xl animate-float" />
@@ -59,5 +83,5 @@ export function BubblesSceneWrapper() {
       </div>
     );
   }
-  return <BubblesScene />;
+  return <BubblesScene quality={mode} />;
 }

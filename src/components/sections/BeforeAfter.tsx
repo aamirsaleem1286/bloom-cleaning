@@ -37,7 +37,7 @@ export function BeforeAfter() {
           <Reveal>
             <SectionHeading
               eyebrow="The Difference"
-              title="See the Bloom standard"
+              title="See the Crystal Touch standard"
               description="We don't just tidy up — we transform spaces. Drag the slider to see how a professional clean brings a room back to life."
               align="left"
             />

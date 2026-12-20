@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "MK Bloom Enterprise - Professional Cleaning Services in Kuala Lumpur";
+export const alt = "Crystal Touch Cleaning Services - Professional Cleaning Services in Kuala Lumpur";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -24,7 +24,7 @@ export default function OgImage() {
           <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 28 }}>
             <div style={{ width: 64, height: 64, borderRadius: 18, background: "#0f8a5f", color: "white", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 30, fontWeight: 800 }}>M</div>
             <div style={{ display: "flex", flexDirection: "column" }}>
-              <div style={{ fontSize: 34, fontWeight: 800, color: "#12201a", lineHeight: 1.1 }}>MK Bloom Enterprise</div>
+              <div style={{ fontSize: 34, fontWeight: 800, color: "#12201a", lineHeight: 1.1 }}>Crystal Touch Cleaning Services</div>
               <div style={{ fontSize: 14, color: "#0f8a5f", letterSpacing: 4, textTransform: "uppercase", marginTop: 4 }}>Cleaning Services</div>
             </div>
           </div>

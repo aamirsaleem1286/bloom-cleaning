@@ -58,7 +58,7 @@ export function QuoteForm({ compact = false, defaultService = "" }: { compact?: 
   };
 
   const whatsappMsg = encodeURIComponent(
-    `Hi MK Bloom Enterprise, I would like to request a quote for ${selectedService || "a cleaning service"}.`
+    `Hi Crystal Touch Cleaning Services, I would like to request a quote for ${selectedService || "a cleaning service"}.`
   );
 
   const inputBase =
@@ -160,7 +160,7 @@ export function QuoteForm({ compact = false, defaultService = "" }: { compact?: 
             Or WhatsApp Us
           </a>
         </div>
-        <p className="text-xs text-muted">By submitting, you agree to be contacted by MK Bloom Enterprise about your enquiry.</p>
+        <p className="text-xs text-muted">By submitting, you agree to be contacted by Crystal Touch Cleaning Services about your enquiry.</p>
       </form>
     </div>
   );

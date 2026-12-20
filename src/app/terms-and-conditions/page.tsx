@@ -5,7 +5,7 @@ import { images } from "@/config/images";
 
 export const metadata: Metadata = {
   title: "Terms & Conditions",
-  description: "Terms and Conditions for MK Bloom Enterprise cleaning services.",
+  description: "Terms and Conditions for Crystal Touch Cleaning Services cleaning services.",
   alternates: { canonical: "/terms-and-conditions" },
 };
 

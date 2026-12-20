@@ -13,7 +13,7 @@ import { CheckCircle2, Target, Eye } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "About Us",
-  description: "Learn about MK Bloom Enterprise, a trusted professional cleaning company serving Kuala Lumpur, Malaysia with eco-friendly products and a satisfaction guarantee.",
+  description: "Learn about Crystal Touch Cleaning Services, a trusted professional cleaning company serving Kuala Lumpur, Malaysia with eco-friendly products and a satisfaction guarantee.",
   alternates: { canonical: "/about" },
 };
 
@@ -32,7 +32,7 @@ export default function AboutPage() {
       <PageHero
         eyebrow="About Us"
         title="Built on care, driven by quality."
-        description="MK Bloom Enterprise is a Kuala Lumpur cleaning company dedicated to making every space feel fresh, healthy, and beautifully maintained."
+        description="Crystal Touch Cleaning Services is a Kuala Lumpur cleaning company dedicated to making every space feel fresh, healthy, and beautifully maintained."
         image={images.team}
         crumbs={[{ label: "Home", href: "/" }, { label: "About Us" }]}
       />
@@ -42,7 +42,7 @@ export default function AboutPage() {
           <div className="grid gap-12 lg:grid-cols-2 items-center">
             <Reveal className="relative">
               <div className="relative aspect-[4/5] rounded-[2rem] overflow-hidden shadow-2xl shadow-emerald-900/10">
-                <Image src={images.about} alt="MK Bloom cleaning professional at work" fill className="object-cover" sizes="(max-width: 1024px) 100vw, 50vw" />
+                <Image src={images.about} alt="Crystal Touch cleaning professional at work" fill className="object-cover" sizes="(max-width: 1024px) 100vw, 50vw" />
               </div>
               <div className="absolute -bottom-6 -left-2 sm:-left-6 bg-white rounded-2xl shadow-xl border border-line p-6 max-w-[260px]">
                 <p className="text-sm font-semibold text-foreground">Serving Kuala Lumpur</p>

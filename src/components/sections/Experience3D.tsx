@@ -20,8 +20,8 @@ export function Experience3D() {
               <BubblesSceneWrapper />
               <div className="absolute inset-0 bg-gradient-to-t from-white/70 via-transparent to-white/10 pointer-events-none" />
               <div className="absolute bottom-6 left-6 right-6">
-                <div className="glass rounded-2xl p-5 sm:p-6 max-w-sm shadow-lg">
-                  <p className="text-xs font-bold tracking-[0.18em] uppercase text-brand">The MK Bloom Touch</p>
+                <div className="glass animate-orbit3d rounded-2xl p-5 sm:p-6 max-w-sm shadow-lg">
+                  <p className="text-xs font-bold tracking-[0.18em] uppercase text-brand">The Crystal Touch Touch</p>
                   <p className="mt-2 font-display text-2xl text-foreground leading-tight">Freshness you can see. Comfort you can feel.</p>
                 </div>
               </div>

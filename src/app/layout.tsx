@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     "mattress cleaning",
     "post renovation cleaning",
     "move in move out cleaning",
-    "MK Bloom Enterprise",
+    "Crystal Touch Cleaning Services",
   ],
   alternates: { canonical: "/" },
   openGraph: {
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
         url: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?q=80&w=1200&auto=format&fit=crop",
         width: 1200,
         height: 630,
-        alt: "MK Bloom Enterprise professional cleaning services",
+        alt: "Crystal Touch Cleaning Services professional cleaning services",
       },
     ],
   },
@@ -81,6 +81,8 @@ export default function RootLayout({
     email: siteConfig.email,
     address: {
       "@type": "PostalAddress",
+      streetAddress: siteConfig.address.street,
+      postalCode: siteConfig.address.postcode,
       addressLocality: siteConfig.address.locality,
       addressRegion: siteConfig.address.region,
       addressCountry: "MY",

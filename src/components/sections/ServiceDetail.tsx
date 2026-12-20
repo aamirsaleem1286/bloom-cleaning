@@ -11,7 +11,7 @@ import { ServiceIcon } from "@/components/ui/ServiceIcon";
 
 export function ServiceDetail({ service }: { service: Service }) {
   const others = services.filter((s) => s.slug !== service.slug).slice(0, 6);
-  const whatsappMsg = encodeURIComponent(`Hi MK Bloom Enterprise, I would like to get a quote for ${service.name}.`);
+  const whatsappMsg = encodeURIComponent(`Hi Crystal Touch Cleaning Services, I would like to get a quote for ${service.name}.`);
 
   return (
     <>
@@ -33,7 +33,7 @@ export function ServiceDetail({ service }: { service: Service }) {
             <div>
               <Reveal>
                 <div className="relative aspect-[16/9] rounded-3xl overflow-hidden shadow-xl shadow-emerald-900/5 border border-line">
-                  <Image src={service.image} alt={`${service.name} by MK Bloom Enterprise`} fill className="object-cover" sizes="(max-width: 1024px) 100vw, 66vw" priority />
+                  <Image src={service.image} alt={`${service.name} by Crystal Touch Cleaning Services`} fill className="object-cover" sizes="(max-width: 1024px) 100vw, 66vw" priority />
                 </div>
               </Reveal>
 
@@ -49,7 +49,7 @@ export function ServiceDetail({ service }: { service: Service }) {
                 </div>
                 <p className="text-muted leading-relaxed text-lg">{service.description}</p>
                 <p className="mt-4 text-muted leading-relaxed">
-                  At MK Bloom Enterprise, we bring professional equipment, eco-friendly products, and a detail-focused approach to every job. Our team is trained, reliable, and committed to leaving your space spotless — with no upfront payment required.
+                  At Crystal Touch Cleaning Services, we bring professional equipment, eco-friendly products, and a detail-focused approach to every job. Our team is trained, reliable, and committed to leaving your space spotless — with no upfront payment required.
                 </p>
               </Reveal>
 
@@ -83,7 +83,7 @@ export function ServiceDetail({ service }: { service: Service }) {
               </div>
 
               <Reveal className="mt-12 rounded-3xl bg-[#f7fbf9] border border-line p-8">
-                <h3 className="font-display text-2xl text-foreground tracking-tight">Why book this service with MK Bloom?</h3>
+                <h3 className="font-display text-2xl text-foreground tracking-tight">Why book this service with Crystal Touch?</h3>
                 <div className="mt-6 grid sm:grid-cols-2 gap-4">
                   {[
                     "SSM registered local business",

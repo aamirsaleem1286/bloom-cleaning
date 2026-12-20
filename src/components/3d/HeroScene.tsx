@@ -1,144 +1,109 @@
 "use client";
 
-import { useRef, useMemo } from "react";
+import { useMemo, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Float, Environment, MeshDistortMaterial, Sparkles, ContactShadows } from "@react-three/drei";
+import { Float, Sparkles, ContactShadows } from "@react-three/drei";
 import * as THREE from "three";
-import { useReducedMotion } from "framer-motion";
+import { RisingBubbles, Sparkle, StudioEnvironment, useBubbleMaterial, useOnScreen, useSparkleGeometry, type Quality } from "./shared";
 
-function Bubble({ position, scale, speed, color, distort = 0.25 }: { position: [number, number, number]; scale: number; speed: number; color: string; distort?: number }) {
-  const ref = useRef<THREE.Mesh>(null);
-  useFrame((state) => {
-    if (!ref.current) return;
-    ref.current.position.y = position[1] + Math.sin(state.clock.elapsedTime * speed + position[0]) * 0.18;
-    ref.current.rotation.x = state.clock.elapsedTime * 0.15;
-    ref.current.rotation.z = state.clock.elapsedTime * 0.1;
-  });
-  return (
-    <Float speed={speed} rotationIntensity={0.4} floatIntensity={0.6}>
-      <mesh ref={ref} position={position} scale={scale}>
-        <sphereGeometry args={[1, 64, 64]} />
-        <MeshDistortMaterial
-          color={color}
-          transparent
-          opacity={0.55}
-          roughness={0.05}
-          metalness={0.1}
-          distort={distort}
-          speed={1.8}
-          envMapIntensity={1.2}
-        />
-      </mesh>
-    </Float>
-  );
-}
-
-function GlassCore() {
+/** The big centre bubble: an iridescent soap bubble with orbiting rings and a soft mint core. */
+function HeroBubble() {
   const ref = useRef<THREE.Group>(null);
+  const shell = useBubbleMaterial("#e3f8ef", 0.4);
   useFrame((state) => {
     if (!ref.current) return;
-    ref.current.rotation.y = state.clock.elapsedTime * 0.18;
-    ref.current.rotation.x = Math.sin(state.clock.elapsedTime * 0.25) * 0.08;
+    const t = state.clock.elapsedTime;
+    ref.current.rotation.y = t * 0.18;
+    ref.current.rotation.x = Math.sin(t * 0.25) * 0.08;
+    // slow "breathing" like a real bubble
+    const b = 1 + Math.sin(t * 0.9) * 0.025;
+    ref.current.scale.set(b, 1 / b, b);
   });
   return (
-    <group ref={ref} position={[0.2, 0.1, 0]}>
-      <Float speed={1.4} rotationIntensity={0.3} floatIntensity={0.8}>
-        <mesh>
-          <sphereGeometry args={[1.15, 64, 64]} />
-          <MeshDistortMaterial
-            color="#bfead8"
-            transparent
-            opacity={0.42}
-            roughness={0.02}
-            metalness={0.15}
-            distort={0.18}
-            speed={1.2}
-            envMapIntensity={1.8}
-          />
+    <group ref={ref}>
+      <Float speed={1.4} rotationIntensity={0.25} floatIntensity={0.7}>
+        <mesh material={shell}>
+          <sphereGeometry args={[1.25, 96, 96]} />
         </mesh>
-        <mesh scale={0.72}>
-          <sphereGeometry args={[1, 64, 64]} />
-          <meshPhysicalMaterial color="#5fcfa3" transparent opacity={0.18} roughness={0.1} metalness={0.2} clearcoat={1} clearcoatRoughness={0.1} />
+        <mesh scale={0.62}>
+          <sphereGeometry args={[1, 48, 48]} />
+          <meshPhysicalMaterial color="#5fcfa3" transparent opacity={0.22} roughness={0.15} clearcoat={1} emissive="#3fbf8f" emissiveIntensity={0.15} />
         </mesh>
         <mesh rotation={[Math.PI / 2.4, 0, 0]}>
-          <torusGeometry args={[1.7, 0.035, 16, 120]} />
-          <meshStandardMaterial color="#8fdcc0" metalness={0.6} roughness={0.2} transparent opacity={0.8} />
+          <torusGeometry args={[1.75, 0.03, 16, 160]} />
+          <meshStandardMaterial color="#8fdcc0" metalness={0.7} roughness={0.18} transparent opacity={0.85} />
         </mesh>
         <mesh rotation={[Math.PI / 1.7, Math.PI / 4, 0]}>
-          <torusGeometry args={[1.45, 0.02, 16, 120]} />
-          <meshStandardMaterial color="#d7f5ea" metalness={0.5} roughness={0.25} transparent opacity={0.7} />
+          <torusGeometry args={[1.5, 0.018, 16, 160]} />
+          <meshStandardMaterial color="#d7f5ea" metalness={0.6} roughness={0.2} transparent opacity={0.75} />
         </mesh>
       </Float>
     </group>
   );
 }
 
-function MiniBubbles() {
-  const bubbles = useMemo(() => {
-    const arr: { pos: [number, number, number]; scale: number; speed: number }[] = [];
-    const seeds: [number, number, number][] = [
-      [-2.4, 1.2, -1.2], [2.6, 0.9, -0.8], [-1.8, -1.2, -0.5], [2.2, -1.1, -1.4],
-      [3.1, 0.2, -1.8], [-3.0, -0.2, -1.6], [1.4, 1.8, -1.5], [-0.8, 1.9, -1.1],
-      [0.8, -1.9, -0.8], [-2.8, 0.8, -2.0], [3.3, -0.8, -2.2], [-1.2, -1.8, -1.3],
-    ];
-    seeds.forEach((p, i) => arr.push({ pos: p, scale: 0.08 + (i % 4) * 0.045, speed: 0.6 + (i % 5) * 0.12 }));
-    return arr;
-  }, []);
-  return (
-    <group>
-      {bubbles.map((b, i) => (
-        <Bubble key={i} position={b.pos} scale={b.scale} speed={b.speed} color={i % 2 === 0 ? "#d9f5ea" : "#aee6cd"} distort={0.15} />
-      ))}
-    </group>
-  );
-}
-
-function Scene() {
+function Scene({ quality }: { quality: Quality }) {
   const group = useRef<THREE.Group>(null);
+  const sparkle = useSparkleGeometry();
+  const small = useBubbleMaterial("#d9f5ea", 0.34);
+  const mint = useBubbleMaterial("#c9f1df", 0.36);
+  const high = quality === "high";
+  const base = useMemo(() => (high ? new THREE.Vector3(0.3, 0.1, 0) : new THREE.Vector3(0.9, 1.3, -0.5)), [high]);
+
   useFrame((state) => {
-    if (!group.current) return;
-    const mx = state.pointer.x * 0.25;
-    const my = state.pointer.y * 0.15;
-    group.current.rotation.y = THREE.MathUtils.lerp(group.current.rotation.y, mx, 0.03);
-    group.current.rotation.x = THREE.MathUtils.lerp(group.current.rotation.x, -my, 0.03);
+    const g = group.current;
+    if (!g) return;
+    // mouse parallax (desktop) + scroll depth: as you scroll down, the scene drifts up and turns away
+    const scroll = Math.min(window.scrollY / Math.max(window.innerHeight, 1), 1.2);
+    const mx = state.pointer.x * 0.3;
+    const my = state.pointer.y * 0.18;
+    g.rotation.y = THREE.MathUtils.lerp(g.rotation.y, mx + scroll * 0.6, 0.05);
+    g.rotation.x = THREE.MathUtils.lerp(g.rotation.x, -my + scroll * 0.25, 0.05);
+    g.position.y = THREE.MathUtils.lerp(g.position.y, base.y + scroll * 1.6, 0.08);
+    g.position.z = THREE.MathUtils.lerp(g.position.z, base.z - scroll * 1.5, 0.08);
   });
+
   return (
-    <group ref={group}>
-      <ambientLight intensity={0.9} />
-      <directionalLight position={[5, 5, 5]} intensity={1.2} color="#ffffff" />
-      <pointLight position={[-4, 2, 3]} intensity={18} color="#9fe4c6" />
-      <pointLight position={[4, -2, 2]} intensity={10} color="#d7fff0" />
-      <GlassCore />
-      <MiniBubbles />
-      <Bubble position={[-2.1, 0.8, -0.4]} scale={0.42} speed={1.1} color="#c9efe1" distort={0.28} />
-      <Bubble position={[2.5, -0.5, -0.6]} scale={0.32} speed={0.9} color="#b8e8d3" distort={0.3} />
-      <Bubble position={[1.9, 1.4, -1]} scale={0.22} speed={1.3} color="#e8faf3" distort={0.2} />
-      <Sparkles count={90} scale={[8, 5, 4]} size={2.2} speed={0.35} opacity={0.7} color="#9ddfc5" />
-      <ContactShadows position={[0, -2.2, 0]} opacity={0.28} scale={10} blur={2.2} far={4} color="#5a8f7a" />
-      <Environment preset="city" />
-    </group>
+    <>
+      <ambientLight intensity={0.7} />
+      <directionalLight position={[5, 5, 5]} intensity={1.1} />
+      <pointLight position={[-4, 2, 3]} intensity={16} color="#9fe4c6" />
+      <group ref={group} position={base} scale={high ? 1 : 0.72}>
+        <HeroBubble />
+        <Float speed={1.1} floatIntensity={0.8}>
+          <mesh position={[-2.2, 0.9, -0.4]} scale={0.42} material={mint}>
+            <sphereGeometry args={[1, 48, 48]} />
+          </mesh>
+        </Float>
+        <Float speed={0.9} floatIntensity={0.9}>
+          <mesh position={[2.4, -0.6, -0.6]} scale={0.33} material={small}>
+            <sphereGeometry args={[1, 48, 48]} />
+          </mesh>
+        </Float>
+        <Sparkle geometry={sparkle} position={[1.55, 1.25, 0.6]} scale={0.26} color="#5fd3a4" />
+        <Sparkle geometry={sparkle} position={[-1.6, -1.15, 0.5]} scale={0.18} color="#9fe8c8" speed={1.3} />
+        {high && <Sparkle geometry={sparkle} position={[2.6, 0.7, -0.8]} scale={0.13} color="#ffffff" speed={0.8} />}
+        <RisingBubbles count={high ? 36 : 14} area={[9, 7, 3]} material={small} />
+      </group>
+      <Sparkles count={high ? 80 : 30} scale={[8, 5, 4]} size={2.2} speed={0.35} opacity={0.7} color="#9ddfc5" />
+      {high && <ContactShadows position={[0, -2.3, 0]} opacity={0.22} scale={10} blur={2.4} far={4} color="#5a8f7a" frames={1} />}
+      <StudioEnvironment />
+    </>
   );
 }
 
-export default function HeroScene() {
-  const reduced = useReducedMotion();
-  if (reduced) {
-    return (
-      <div className="absolute inset-0 hero-mesh">
-        <div className="absolute right-[10%] top-[20%] h-64 w-64 rounded-full bg-emerald-200/40 blur-3xl" />
-        <div className="absolute right-[25%] top-[35%] h-40 w-40 rounded-full bg-white/70 blur-2xl" />
-      </div>
-    );
-  }
+export default function HeroScene({ quality = "high" }: { quality?: Quality }) {
+  const [ref, visible] = useOnScreen<HTMLDivElement>();
   return (
-    <div className="absolute inset-0">
+    <div ref={ref} className="absolute inset-0" aria-hidden="true">
       <Canvas
+        frameloop={visible ? "always" : "never"}
         camera={{ position: [0, 0, 6.2], fov: 45 }}
-        dpr={[1, 1.8]}
-        gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+        dpr={quality === "high" ? [1, 1.75] : [1, 1.25]}
+        gl={{ antialias: quality === "high", alpha: true, powerPreference: "high-performance" }}
         style={{ background: "transparent" }}
       >
-        <Scene />
+        <Scene quality={quality} />
       </Canvas>
     </div>
   );

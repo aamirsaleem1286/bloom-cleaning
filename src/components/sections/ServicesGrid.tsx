@@ -5,6 +5,7 @@ import { services } from "@/config/site";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/Reveal";
 import { ServiceIcon } from "@/components/ui/ServiceIcon";
+import { Tilt } from "@/components/ui/Tilt";
 
 export function ServicesGrid({ limit, showHeading = true }: { limit?: number; showHeading?: boolean }) {
   const list = limit ? services.slice(0, limit) : services;
@@ -16,16 +17,17 @@ export function ServicesGrid({ limit, showHeading = true }: { limit?: number; sh
             <SectionHeading
               eyebrow="Our Services"
               title="Cleaning solutions for every space"
-              description="From everyday home care to specialist deep cleans, MK Bloom Enterprise delivers a spotless finish you can see and feel."
+              description="From everyday home care to specialist deep cleans, Crystal Touch Cleaning Services delivers a spotless finish you can see and feel."
             />
           </Reveal>
         )}
         <Stagger className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
           {list.map((s) => (
             <StaggerItem key={s.slug}>
+              <Tilt className="h-full" max={8}>
               <Link
                 href={`/services/${s.slug}`}
-                className="group block h-full rounded-3xl bg-white border border-line overflow-hidden shadow-[0_2px_10px_rgba(18,32,26,0.03)] hover:shadow-[0_20px_50px_rgba(15,138,95,0.12)] hover:-translate-y-1.5 transition-all duration-400"
+                className="group block h-full rounded-3xl bg-white border border-line overflow-hidden shadow-[0_2px_10px_rgba(18,32,26,0.03)] hover:shadow-[0_28px_60px_rgba(15,138,95,0.16)] transition-shadow duration-400"
               >
                 <div className="relative aspect-[4/3] overflow-hidden">
                   <Image
@@ -52,6 +54,7 @@ export function ServicesGrid({ limit, showHeading = true }: { limit?: number; sh
                   </span>
                 </div>
               </Link>
+              </Tilt>
             </StaggerItem>
           ))}
         </Stagger>

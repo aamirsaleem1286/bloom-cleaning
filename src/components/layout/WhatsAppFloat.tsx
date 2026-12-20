@@ -5,7 +5,7 @@ import { siteConfig } from "@/config/site";
 import { motion } from "framer-motion";
 
 export function WhatsAppFloat() {
-  const msg = encodeURIComponent("Hi MK Bloom Enterprise, I would like to enquire about your cleaning services.");
+  const msg = encodeURIComponent("Hi Crystal Touch Cleaning Services, I would like to enquire about your cleaning services.");
   return (
     <motion.a
       href={`${siteConfig.whatsapp}?text=${msg}`}

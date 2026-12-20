@@ -85,7 +85,7 @@ function Navbar() {
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
                             href: "/",
                             className: "flex items-center gap-3 group",
-                            "aria-label": "MK Bloom Enterprise home",
+                            "aria-label": "Crystal Touch Cleaning Services home",
                             children: [
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                     className: "relative flex h-11 w-11 items-center justify-center rounded-xl bg-brand text-white shadow-lg shadow-brand/25 transition-transform duration-300 group-hover:scale-105",
@@ -107,14 +107,14 @@ function Navbar() {
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                             className: "block font-display text-xl tracking-tight text-foreground",
                                             children: [
-                                                "MK ",
+                                                "Crystal ",
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                     className: "text-brand",
-                                                    children: "Bloom"
+                                                    children: "Touch"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/layout/Navbar.tsx",
                                                     lineNumber: 52,
-                                                    columnNumber: 94
+                                                    columnNumber: 99
                                                 }, this)
                                             ]
                                         }, void 0, true, {
@@ -466,7 +466,7 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$mo
 ;
 ;
 function WhatsAppFloat() {
-    const msg = encodeURIComponent("Hi MK Bloom Enterprise, I would like to enquire about your cleaning services.");
+    const msg = encodeURIComponent("Hi Crystal Touch Cleaning Services, I would like to enquire about your cleaning services.");
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$render$2f$components$2f$motion$2f$proxy$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["motion"].a, {
         href: `${__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$config$2f$site$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["siteConfig"].whatsapp}?text=${msg}`,
         target: "_blank",
@@ -629,22 +629,26 @@ __turbopack_context__.s([
     ()=>siteConfig
 ]);
 const siteConfig = {
-    name: "MK Bloom Enterprise",
-    shortName: "MK Bloom",
-    legalName: "MK Bloom Enterprise",
+    name: "Crystal Touch Cleaning Services",
+    shortName: "Crystal Touch",
+    legalName: "Crystal Touch Cleaning Services",
+    ssmNo: "202603315476 (AS0525596-M)",
     tagline: "Sparkling Spaces, Effortlessly Fresh.",
-    description: "Professional home and commercial cleaning services in Kuala Lumpur, Malaysia. MK Bloom Enterprise delivers reliable, eco-friendly cleaning for homes, offices, and post-renovation spaces.",
+    description: "Professional home and commercial cleaning services in Kuala Lumpur, Malaysia. Crystal Touch Cleaning Services delivers reliable deep cleaning, normal cleaning, air-conditioning cleaning, and paint repair & decorating for homes, offices, and post-renovation spaces.",
     url: "https://mkbloomcleaning.com",
-    phone: "+60 11-6083 6781",
-    phoneHref: "tel:+601160836781",
-    whatsapp: "https://wa.me/601160836781",
-    email: "info@mkbloomcleaning.com",
-    emailHref: "mailto:info@mkbloomcleaning.com",
+    phone: "+60 13-855 1082",
+    phoneHref: "tel:+60138551082",
+    whatsapp: "https://wa.me/60138551082",
+    email: "kingsulaiman2@gmail.com",
+    emailHref: "mailto:kingsulaiman2@gmail.com",
     address: {
+        street: "A25-03A, Vista Sentul Residences, Jalan Sinar Sentul",
+        postcode: "51100",
         locality: "Kuala Lumpur",
-        region: "Kuala Lumpur",
+        region: "Wilayah Persekutuan Kuala Lumpur",
         country: "Malaysia",
-        full: "Kuala Lumpur, Malaysia"
+        full: "A25-03A, Vista Sentul Residences, Jalan Sinar Sentul, 51100 Kuala Lumpur, Malaysia",
+        mapQuery: "Vista Sentul Residences, Jalan Sinar Sentul, 51100 Kuala Lumpur"
     },
     hours: "Monday–Sunday, 9 AM–6 PM",
     hoursStructured: "Mo-Su 09:00-18:00",
@@ -870,6 +874,48 @@ const services = [
             "Landlords",
             "Home buyers",
             "Property managers"
+        ]
+    },
+    {
+        slug: "air-conditioning-cleaning",
+        name: "Air-Conditioning Cleaning",
+        short: "Aircon servicing and cleaning for cooler air, lower bills, and a healthier home.",
+        description: "Dirty aircon units blow dust and bacteria into your room and work harder than they should. Our team cleans filters, coils, and drain trays so your air-conditioner runs cool, quiet, and efficiently.",
+        image: "https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1600&auto=format&fit=crop",
+        icon: "wind",
+        features: [
+            "Filter washing and dust removal",
+            "Coil and fan blower cleaning",
+            "Drain tray and pipe flushing",
+            "Check for leaks and water dripping",
+            "Wall-mounted and cassette units"
+        ],
+        idealFor: [
+            "Homes & condos",
+            "Offices",
+            "Shops",
+            "Rental units"
+        ]
+    },
+    {
+        slug: "paint-repair-decorating",
+        name: "Paint Repair & Decorating",
+        short: "Touch-up painting, wall repairs, and decorating to make your space look brand new.",
+        description: "Scuffed walls, stains, and small cracks make a clean home look tired. We repair and repaint walls and give your space a fresh, decorated finish, ideal before moving in or handing over a property.",
+        image: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=1600&auto=format&fit=crop",
+        icon: "paintroller",
+        features: [
+            "Wall patching and crack repair",
+            "Touch-up and full-wall painting",
+            "Stain and mark cover-up",
+            "Simple decorating and finishing",
+            "Clean-up after the job"
+        ],
+        idealFor: [
+            "Move-in / move-out",
+            "Rental handovers",
+            "Offices",
+            "Home refresh"
         ]
     }
 ];

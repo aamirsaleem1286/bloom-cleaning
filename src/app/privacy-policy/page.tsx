@@ -5,7 +5,7 @@ import { images } from "@/config/images";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "Privacy Policy for MK Bloom Enterprise cleaning services website.",
+  description: "Privacy Policy for Crystal Touch Cleaning Services cleaning services website.",
   alternates: { canonical: "/privacy-policy" },
 };
 
@@ -24,7 +24,7 @@ export default function PrivacyPolicyPage() {
       <PageHero
         eyebrow="Legal"
         title="Privacy Policy"
-        description="How MK Bloom Enterprise collects, uses, and protects your information."
+        description="How Crystal Touch Cleaning Services collects, uses, and protects your information."
         image={images.living}
         crumbs={[{ label: "Home", href: "/" }, { label: "Privacy Policy" }]}
       />

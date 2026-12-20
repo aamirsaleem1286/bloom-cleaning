@@ -24,7 +24,7 @@ const promises = [
   },
   {
     title: "Satisfaction guaranteed",
-    text: "Your happiness is our priority. If something is not right, tell us and we will make it right — that is the MK Bloom promise.",
+    text: "Your happiness is our priority. If something is not right, tell us and we will make it right — that is the Crystal Touch promise.",
     icon: "Care guarantee",
   },
 ];

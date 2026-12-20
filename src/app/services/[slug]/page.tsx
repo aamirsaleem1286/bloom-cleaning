@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: service.description,
     alternates: { canonical: `/services/${service.slug}` },
     openGraph: {
-      title: `${service.name} | MK Bloom Enterprise`,
+      title: `${service.name} | Crystal Touch Cleaning Services`,
       description: service.short,
       images: [{ url: service.image, width: 1200, height: 630, alt: service.name }],
     },

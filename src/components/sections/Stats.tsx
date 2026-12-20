@@ -1,7 +1,7 @@
 ﻿"use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useInView, useReducedMotion } from "framer-motion";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 
 const stats = [
   { value: 5, suffix: "+", label: "Years of Experience" },
@@ -43,6 +43,7 @@ function Counter({ value, suffix }: { value: number; suffix: string }) {
 }
 
 export function Stats() {
+  const reduce = useReducedMotion();
   return (
     <section className="py-16 lg:py-20 bg-brand text-white relative overflow-hidden">
       <div className="absolute inset-0 pointer-events-none">
@@ -52,13 +53,21 @@ export function Stats() {
       </div>
       <div className="container-shell relative">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6">
-          {stats.map((s) => (
-            <div key={s.label} className="text-center lg:text-left">
+          {stats.map((s, i) => (
+            <motion.div
+              key={s.label}
+              className="text-center lg:text-left"
+              style={{ transformPerspective: 800, transformOrigin: "50% 100%" }}
+              initial={reduce ? false : { opacity: 0, rotateX: -75, y: 20 }}
+              whileInView={{ opacity: 1, rotateX: 0, y: 0 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.9, delay: i * 0.12, ease: [0.22, 1, 0.36, 1] }}
+            >
               <p className="font-display text-4xl sm:text-5xl lg:text-6xl tracking-tight text-white">
                 <Counter value={s.value} suffix={s.suffix} />
               </p>
               <p className="mt-2 text-sm sm:text-base text-emerald-50/85 font-medium">{s.label}</p>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>

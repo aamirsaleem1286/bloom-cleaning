@@ -22,7 +22,7 @@ export default function HomePage() {
     <>
       <Hero />
       <TrustBar />
-      <ServicesGrid limit={8} />
+      <ServicesGrid />
       <Experience3D />
       <Process />
       <AboutPreview />

@@ -153,7 +153,7 @@ export function Navbar() {
                 ))}
                 <div className="mt-2 pl-4 border-l-2 border-brand-soft space-y-1">
                   <p className="px-4 py-2 text-xs font-bold tracking-[0.18em] uppercase text-muted">Our Services</p>
-                  {services.slice(0, 8).map((s) => (
+                  {services.map((s) => (
                     <Link key={s.slug} href={`/services/${s.slug}`} className="block px-4 py-2.5 text-sm text-foreground/80 hover:text-brand">
                       {s.name}
                     </Link>

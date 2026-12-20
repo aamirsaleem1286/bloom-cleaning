@@ -35,8 +35,8 @@ export function Footer() {
 
           <div>
             <h3 className="text-sm font-bold tracking-[0.18em] uppercase text-white/90">Services</h3>
-            <ul className="mt-5 space-y-3">
-              {services.slice(0, 8).map((s) => (
+            <ul className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2.5">
+              {services.map((s) => (
                 <li key={s.slug}>
                   <Link href={`/services/${s.slug}`} className="text-white/65 hover:text-emerald-300 transition-colors text-sm inline-flex items-center gap-1.5 group">
                     <span className="h-px w-0 bg-emerald-300 transition-all duration-300 group-hover:w-3" />

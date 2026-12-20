@@ -5,7 +5,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 225347,
+      "htmlSize": 278223,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -62,7 +62,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 46075,
+      "htmlSize": 53014,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -90,7 +90,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 93457,
+      "htmlSize": 105601,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -118,7 +118,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 68911,
+      "htmlSize": 76231,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -242,7 +242,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 60421,
+      "htmlSize": 67257,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -302,7 +302,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 149089,
+      "htmlSize": 182559,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -326,11 +326,39 @@
         "x-next-revalidate-tag-token"
       ]
     },
+    "/services/air-conditioning-cleaning": {
+      "routeType": "page",
+      "response": "complete",
+      "compute": "static",
+      "htmlSize": 109949,
+      "experimentalBypassFor": [
+        {
+          "type": "header",
+          "key": "next-action"
+        },
+        {
+          "type": "header",
+          "key": "content-type",
+          "value": "multipart/form-data;.*"
+        }
+      ],
+      "initialRevalidateSeconds": false,
+      "srcRoute": "/services/[slug]",
+      "dataRoute": "/services/air-conditioning-cleaning.rsc",
+      "allowHeader": [
+        "host",
+        "x-matched-path",
+        "x-prerender-revalidate",
+        "x-prerender-revalidate-if-generated",
+        "x-next-revalidated-tags",
+        "x-next-revalidate-tag-token"
+      ]
+    },
     "/services/carpet-cleaning": {
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 102825,
+      "htmlSize": 109967,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -358,7 +386,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 102465,
+      "htmlSize": 109607,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -386,7 +414,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 102819,
+      "htmlSize": 109961,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -414,7 +442,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 102578,
+      "htmlSize": 109720,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -442,7 +470,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 103119,
+      "htmlSize": 110261,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -470,7 +498,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 102733,
+      "htmlSize": 109875,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -498,7 +526,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 103200,
+      "htmlSize": 110342,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -526,7 +554,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 102807,
+      "htmlSize": 109949,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -550,11 +578,39 @@
         "x-next-revalidate-tag-token"
       ]
     },
+    "/services/paint-repair-decorating": {
+      "routeType": "page",
+      "response": "complete",
+      "compute": "static",
+      "htmlSize": 110222,
+      "experimentalBypassFor": [
+        {
+          "type": "header",
+          "key": "next-action"
+        },
+        {
+          "type": "header",
+          "key": "content-type",
+          "value": "multipart/form-data;.*"
+        }
+      ],
+      "initialRevalidateSeconds": false,
+      "srcRoute": "/services/[slug]",
+      "dataRoute": "/services/paint-repair-decorating.rsc",
+      "allowHeader": [
+        "host",
+        "x-matched-path",
+        "x-prerender-revalidate",
+        "x-prerender-revalidate-if-generated",
+        "x-next-revalidated-tags",
+        "x-next-revalidate-tag-token"
+      ]
+    },
     "/services/post-renovation-cleaning": {
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 102819,
+      "htmlSize": 109961,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -582,7 +638,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 102497,
+      "htmlSize": 109652,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -642,7 +698,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 61571,
+      "htmlSize": 68455,
       "experimentalBypassFor": [
         {
           "type": "header",

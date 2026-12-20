@@ -111,7 +111,7 @@
         "transform": "lodash/{{member}}"
       }
     },
-    "outputFileTracingRoot": "C:\\Users\\user\\Desktop\\bloom cleaning",
+    "outputFileTracingRoot": "C:\\Users\\Aamir\\Desktop\\bloom-cleaning",
     "enablePrerenderSourceMaps": true,
     "cacheComponents": false,
     "cacheLife": {
@@ -187,7 +187,7 @@
       "proxyPrefetch": "flexible",
       "optimisticClientCache": true,
       "manualClientBasePath": false,
-      "cpus": 7,
+      "cpus": 15,
       "memoryBasedWorkersCount": false,
       "imgOptConcurrency": null,
       "imgOptOperationCache": null,
@@ -347,13 +347,13 @@
     "htmlLimitedBots": "[\\w-]-Google|Google-[\\w-]|Chrome-Lighthouse|Slurp|DuckDuckBot|baiduspider|yandex|sogou|bitlybot|tumblr|vkShare|quora link preview|redditbot|ia_archiver|Bingbot|BingPreview|applebot|facebookexternalhit|facebookcatalog|Twitterbot|LinkedInBot|Slackbot|Discordbot|WhatsApp|SkypeUriPreview|Yeti|googleweblight",
     "bundlePagesRouterDependencies": false,
     "configFileName": "next.config.ts",
-    "repoRoot": "C:\\Users\\user\\Desktop\\bloom cleaning",
+    "repoRoot": "C:\\Users\\Aamir\\Desktop\\bloom-cleaning",
     "turbopack": {
-      "root": "C:\\Users\\user\\Desktop\\bloom cleaning"
+      "root": "C:\\Users\\Aamir\\Desktop\\bloom-cleaning"
     },
     "distDirRoot": ".next"
   },
-  "appDir": "C:\\Users\\user\\Desktop\\bloom cleaning",
+  "appDir": "C:\\Users\\Aamir\\Desktop\\bloom-cleaning",
   "relativeAppDir": "",
   "files": [
     ".next\\package.json",

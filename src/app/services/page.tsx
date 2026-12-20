@@ -8,7 +8,7 @@ import { images } from "@/config/images";
 
 export const metadata: Metadata = {
   title: "Our Services",
-  description: "Explore Crystal Touch Cleaning Services's full range of professional cleaning services in Kuala Lumpur — home, office, deep cleaning, carpet, sofa, mattress, and more.",
+  description: "Explore Crystal Touch Cleaning Services's full range of professional cleaning services in Kuala Lumpur — home, office, deep cleaning, carpet, aircon servicing, sofa, mattress, curtain cleaning, and more.",
   alternates: { canonical: "/services" },
 };
 

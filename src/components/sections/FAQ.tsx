@@ -25,7 +25,15 @@ const faqs: FaqItem[] = [
   },
   {
     q: "What services do you offer?",
-    a: "We offer home cleaning, office cleaning, deep cleaning, carpet cleaning, sofa cleaning, mattress cleaning, curtain cleaning, floor scrubbing, post-renovation cleaning, and move-in/move-out cleaning.",
+    a: "We offer home cleaning, office cleaning, deep cleaning, carpet cleaning, air-conditioning servicing and cleaning, sofa cleaning, mattress cleaning, curtain cleaning, floor scrubbing, post-renovation cleaning, move-in/move-out cleaning, and paint repair & decorating.",
+  },
+  {
+    q: "Do you service and clean air-conditioners?",
+    a: "Yes. We clean wall-mounted and cassette air-conditioning units, including filter washing, coil and fan blower cleaning, and drain tray flushing. Regular servicing helps your unit run cooler, quieter, and more efficiently.",
+  },
+  {
+    q: "Can you clean sofas, mattresses, and curtains at my home?",
+    a: "Yes. Our team provides on-site sofa and upholstery cleaning, mattress deep cleaning, and curtain cleaning using fabric-safe products. We assess the material first and use the most suitable method for each item.",
   },
 ];
 

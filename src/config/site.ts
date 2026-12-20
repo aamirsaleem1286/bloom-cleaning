@@ -5,7 +5,7 @@ export const siteConfig = {
   ssmNo: "202603315476 (AS0525596-M)",
   tagline: "Sparkling Spaces, Effortlessly Fresh.",
   description:
-    "Professional home and commercial cleaning services in Kuala Lumpur, Malaysia. Crystal Touch Cleaning Services delivers reliable deep cleaning, normal cleaning, air-conditioning cleaning, and paint repair & decorating for homes, offices, and post-renovation spaces.",
+    "Professional home and commercial cleaning services in Kuala Lumpur, Malaysia. Crystal Touch Cleaning Services delivers reliable home, office and deep cleaning, air-conditioning servicing, sofa, mattress and curtain cleaning, carpet cleaning, and paint repair & decorating for homes, offices, and post-renovation spaces.",
   url: "https://mkbloomcleaning.com",
   phone: "+60 11-2883 3834",
   phoneHref: "tel:+601128833834",
@@ -268,7 +268,7 @@ export const services: Service[] = [
 ];
 
 export const primaryServices = services.filter((s) =>
-  ["home-cleaning", "office-cleaning", "deep-cleaning", "carpet-cleaning", "sofa-cleaning", "mattress-cleaning", "post-renovation-cleaning", "move-in-move-out-cleaning"].includes(s.slug)
+  ["home-cleaning", "office-cleaning", "deep-cleaning", "carpet-cleaning", "sofa-cleaning", "mattress-cleaning", "curtain-cleaning", "air-conditioning-cleaning", "post-renovation-cleaning", "move-in-move-out-cleaning"].includes(s.slug)
 );
 
 export const navLinks = [

@@ -5,20 +5,27 @@ import { ArrowRight, Star, ShieldCheck, Leaf, Clock } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { siteConfig } from "@/config/site";
 import { HeroSceneWrapper } from "@/components/3d/SceneWrapper";
+import { introDelay } from "@/components/layout/IntroSplash";
+import { useState } from "react";
 
 export function Hero() {
   const reduce = useReducedMotion();
-  const anim = (delay: number) =>
-    reduce
+  // wait for the opening screen (first visit only) before the hero animates in
+  const [wait] = useState(introDelay);
+  const anim = (d: number) => {
+    const delay = d + wait;
+    return reduce
       ? {}
       : {
           initial: { opacity: 0, y: 24 },
           animate: { opacity: 1, y: 0 },
           transition: { duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] as const },
         };
+  };
   // headline lines swing up in 3D, like a card being turned toward you
-  const line = (delay: number) =>
-    reduce
+  const line = (d: number) => {
+    const delay = d + wait;
+    return reduce
       ? {}
       : {
           initial: { opacity: 0, rotateX: -80, y: 30 },
@@ -26,6 +33,7 @@ export function Hero() {
           transition: { duration: 1.1, delay, ease: [0.22, 1, 0.36, 1] as const },
           style: { transformOrigin: "50% 100%", display: "block" },
         };
+  };
 
   return (
     <section className="relative min-h-[100svh] flex items-center overflow-hidden pt-28 pb-16 hero-mesh">

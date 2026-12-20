@@ -4,6 +4,7 @@ import { useMemo, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Float, Sparkles, ContactShadows } from "@react-three/drei";
 import * as THREE from "three";
+import { introDelay } from "@/components/layout/IntroSplash";
 import { RisingBubbles, Sparkle, StudioEnvironment, useBubbleMaterial, useGyro, useOnScreen, useSparkleGeometry, type Quality } from "./shared";
 
 /** The big centre bubble: an iridescent soap bubble with orbiting rings and a soft mint core. */
@@ -49,11 +50,19 @@ function Scene({ quality }: { quality: Quality }) {
   const mint = useBubbleMaterial("#c9f1df", 0.36);
   const high = quality === "high";
   const gyro = useGyro(!high);
+  const popStart = useRef<number | null>(null);
   const base = useMemo(() => (high ? new THREE.Vector3(0.3, 0.1, 0) : new THREE.Vector3(0.35, 0.9, -0.3)), [high]);
 
   useFrame((state) => {
     const g = group.current;
     if (!g) return;
+    // pop-in: the whole scene grows in with a little bounce once the opening screen has gone
+    const now = performance.now() / 1000;
+    if (popStart.current === null) popStart.current = Math.max(now, introDelay() + 0.15);
+    const p = THREE.MathUtils.clamp((now - popStart.current) / 1.3, 0, 1);
+    const c = 1.70158;
+    const pop = p === 0 ? 0.0001 : 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2);
+    g.scale.setScalar((high ? 1 : 0.9) * pop);
     // mouse parallax (desktop) + scroll depth: as you scroll down, the scene drifts up and turns away
     const scroll = Math.min(window.scrollY / Math.max(window.innerHeight, 1), 1.2);
     // phones: tilt the phone (gyro) or drag a finger; desktop: move the mouse
@@ -71,7 +80,7 @@ function Scene({ quality }: { quality: Quality }) {
       <ambientLight intensity={0.7} />
       <directionalLight position={[5, 5, 5]} intensity={1.1} />
       <pointLight position={[-4, 2, 3]} intensity={16} color="#9fe4c6" />
-      <group ref={group} position={base} scale={high ? 1 : 0.9}>
+      <group ref={group} position={base} scale={0.0001}>
         <HeroBubble />
         <Float speed={1.1} floatIntensity={0.8}>
           <mesh position={[-2.2, 0.9, -0.4]} scale={0.42} material={mint}>

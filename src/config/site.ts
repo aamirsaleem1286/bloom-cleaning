@@ -7,9 +7,9 @@ export const siteConfig = {
   description:
     "Professional home and commercial cleaning services in Kuala Lumpur, Malaysia. Crystal Touch Cleaning Services delivers reliable deep cleaning, normal cleaning, air-conditioning cleaning, and paint repair & decorating for homes, offices, and post-renovation spaces.",
   url: "https://mkbloomcleaning.com",
-  phone: "+60 13-855 1082",
-  phoneHref: "tel:+60138551082",
-  whatsapp: "https://wa.me/60138551082",
+  phone: "+60 11-2883 3834",
+  phoneHref: "tel:+601128833834",
+  whatsapp: "https://wa.me/601128833834",
   email: "kingsulaiman2@gmail.com",
   emailHref: "mailto:kingsulaiman2@gmail.com",
   address: {

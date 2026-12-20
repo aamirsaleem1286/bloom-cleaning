@@ -21,7 +21,7 @@ const faqs: FaqItem[] = [
   },
   {
     q: "How do I book a cleaning service?",
-    a: "You can request a free quote through our website form, call us at +60 13-855 1082, or message us on WhatsApp. We'll confirm the details and schedule a time that works for you.",
+    a: "You can request a free quote through our website form, call us at +60 11-2883 3834, or message us on WhatsApp. We'll confirm the details and schedule a time that works for you.",
   },
   {
     q: "What services do you offer?",
@@ -44,7 +44,7 @@ export function FAQ() {
             <div className="mt-8 rounded-3xl bg-brand-soft/60 border border-brand/10 p-6">
               <p className="font-semibold text-foreground">Still have questions?</p>
               <p className="mt-2 text-sm text-muted leading-relaxed">Reach out to our friendly team and we’ll get back to you promptly.</p>
-              <a href="tel:+60138551082" className="mt-4 inline-flex text-sm font-semibold text-brand hover:text-brand-dark">Call +60 13-855 1082 →</a>
+              <a href="tel:+601128833834" className="mt-4 inline-flex text-sm font-semibold text-brand hover:text-brand-dark">Call +60 11-2883 3834 →</a>
             </div>
           </Reveal>
           <Reveal delay={0.1}>

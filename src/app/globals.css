@@ -103,7 +103,72 @@ body {
 .animate-orbit3d { animation: orbit3d 9s ease-in-out infinite; }
 .animate-marquee { animation: marquee 28s linear infinite; }
 
+/* ---------- Opening screen (plays once per visit) ---------- */
+.intro-splash {
+  position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center;
+  overflow: hidden; cursor: pointer;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 45%, rgba(159, 232, 200, 0.55), transparent 70%),
+    linear-gradient(180deg, #f6fbf9 0%, #e8f6ef 100%);
+  animation: introOut 0.65s cubic-bezier(0.7, 0, 0.2, 1) 1.45s forwards;
+}
+html.intro-seen .intro-splash { display: none; }
+.intro-center { position: relative; display: flex; flex-direction: column; align-items: center; perspective: 800px; }
+.intro-logo {
+  position: relative; display: flex; height: 84px; width: 84px; align-items: center; justify-content: center;
+  overflow: hidden; border-radius: 24px; background: var(--brand); color: #fff;
+  box-shadow: 0 20px 50px rgba(15, 138, 95, 0.35);
+  animation: introLogo 0.9s cubic-bezier(0.22, 1.4, 0.36, 1) both;
+}
+.intro-shine {
+  position: absolute; inset: -20%; transform: translateX(-120%) rotate(20deg);
+  background: linear-gradient(90deg, transparent 30%, rgba(255,255,255,0.75) 50%, transparent 70%);
+  animation: introShine 0.8s ease-out 0.7s forwards;
+}
+.intro-ripple {
+  position: absolute; top: 42px; left: 50%; height: 84px; width: 84px; margin: -42px 0 0 -42px;
+  border-radius: 9999px; border: 2px solid rgba(15, 138, 95, 0.35);
+  animation: introRipple 1.3s ease-out 0.3s both;
+}
+.intro-name {
+  margin-top: 22px; font-size: 2.1rem; line-height: 1; letter-spacing: -0.01em; color: var(--foreground);
+  animation: introUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+}
+.intro-tag {
+  margin-top: 10px; font-size: 11px; font-weight: 600; letter-spacing: 0.32em; text-transform: uppercase; color: var(--muted);
+  animation: introUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both;
+}
+.intro-bubbles span {
+  position: absolute; bottom: -40px; border-radius: 9999px;
+  background: radial-gradient(circle at 30% 30%, #fff 0%, rgba(207, 238, 224, 0.7) 45%, rgba(159, 220, 197, 0.35) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  animation: introBubble 1.9s cubic-bezier(0.3, 0.6, 0.4, 1) both;
+}
+@keyframes introLogo {
+  0% { opacity: 0; transform: rotateY(-120deg) scale(0.4); }
+  100% { opacity: 1; transform: rotateY(0) scale(1); }
+}
+@keyframes introShine { to { transform: translateX(120%) rotate(20deg); } }
+@keyframes introRipple {
+  0% { opacity: 0.9; transform: scale(1); }
+  100% { opacity: 0; transform: scale(3.2); }
+}
+@keyframes introUp {
+  0% { opacity: 0; transform: translateY(18px) rotateX(-50deg); }
+  100% { opacity: 1; transform: translateY(0) rotateX(0); }
+}
+@keyframes introBubble {
+  0% { opacity: 0; transform: translateY(0) scale(0.6); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-75vh) scale(1.1); }
+}
+@keyframes introOut {
+  0% { clip-path: circle(150% at 50% 40%); }
+  100% { clip-path: circle(0% at 50% 40%); visibility: hidden; }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .intro-splash { display: none; }
   html { scroll-behavior: auto; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

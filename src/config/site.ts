@@ -5,7 +5,7 @@ export const siteConfig = {
   ssmNo: "202603315476 (AS0525596-M)",
   tagline: "Sparkling Spaces, Effortlessly Fresh.",
   description:
-    "Professional home and commercial cleaning services in Kuala Lumpur, Malaysia. Crystal Touch Cleaning Services delivers reliable home, office and deep cleaning, air-conditioning servicing, sofa, mattress and curtain cleaning, carpet cleaning, and paint repair & decorating for homes, offices, and post-renovation spaces.",
+    "Professional home and commercial cleaning services in Kuala Lumpur, Shah Alam & Selangor, Malaysia. Crystal Touch Cleaning Services delivers reliable home, office and deep cleaning, air-conditioning servicing, sofa, mattress and curtain cleaning, carpet cleaning, and paint repair & decorating for homes, offices, and post-renovation spaces.",
   url: "https://mkbloomcleaning.com",
   phone: "+60 11-2883 3834",
   phoneHref: "tel:+601128833834",
@@ -164,7 +164,7 @@ export const services: Service[] = [
     description:
       "Curtains trap dust and odors over time. Our curtain cleaning service refreshes your drapes to restore their look and help keep your indoor air cleaner.",
     image:
-      "https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=1600&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1615471618985-97108e2ba478?q=80&w=1600&h=1200&auto=format&fit=crop&crop=focalpoint&fp-x=0.47&fp-y=0.38&fp-z=1.6",
     icon: "blinds",
     features: [
       "Dust and allergen removal",

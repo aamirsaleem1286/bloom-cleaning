@@ -9,7 +9,7 @@ import { images } from "@/config/images";
 
 export const metadata: Metadata = {
   title: "Contact Us",
-  description: "Contact Crystal Touch Cleaning Services for professional cleaning services in Kuala Lumpur. Call, WhatsApp, or request a free quote online.",
+  description: "Contact Crystal Touch Cleaning Services for professional cleaning services in Kuala Lumpur, Shah Alam & Selangor. Call, WhatsApp, or request a free quote online.",
   alternates: { canonical: "/contact" },
 };
 
@@ -20,7 +20,7 @@ export default function ContactPage() {
       <PageHero
         eyebrow="Contact Us"
         title="Let’s make your space sparkle"
-        description="Get in touch for a free, no-obligation quote. We’re here to help homes and businesses across Kuala Lumpur."
+        description="Get in touch for a free, no-obligation quote. We’re here to help homes and businesses across Kuala Lumpur, Shah Alam & Selangor."
         image={images.kitchen}
         crumbs={[{ label: "Home", href: "/" }, { label: "Contact" }]}
       />

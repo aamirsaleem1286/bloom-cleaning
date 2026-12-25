@@ -5,7 +5,7 @@ import { Accordion, type FaqItem } from "@/components/ui/Accordion";
 const faqs: FaqItem[] = [
   {
     q: "What areas do you serve?",
-    a: "We provide professional cleaning services across Kuala Lumpur, Malaysia. Contact us to confirm availability for your specific location.",
+    a: "We provide professional cleaning services across Kuala Lumpur, Shah Alam & Selangor, Malaysia. Contact us to confirm availability for your specific location.",
   },
   {
     q: "Do I need to pay upfront?",

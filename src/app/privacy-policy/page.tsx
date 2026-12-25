@@ -35,7 +35,7 @@ export default function PrivacyPolicyPage() {
 
             <Section title="Introduction">
               <p>
-                {siteConfig.name} (&quot;we&quot;, &quot;our&quot;, or &quot;us&quot;) respects your privacy. This Privacy Policy explains how we collect, use, and safeguard your personal information when you visit our website or contact us for cleaning services in Kuala Lumpur, Malaysia.
+                {siteConfig.name} (&quot;we&quot;, &quot;our&quot;, or &quot;us&quot;) respects your privacy. This Privacy Policy explains how we collect, use, and safeguard your personal information when you visit our website or contact us for cleaning services in Kuala Lumpur, Shah Alam & Selangor, Malaysia.
               </p>
             </Section>
 

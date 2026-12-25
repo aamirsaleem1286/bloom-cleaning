@@ -13,7 +13,7 @@ import { CheckCircle2, Target, Eye } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "About Us",
-  description: "Learn about Crystal Touch Cleaning Services, a trusted professional cleaning company serving Kuala Lumpur, Malaysia with eco-friendly products and a satisfaction guarantee.",
+  description: "Learn about Crystal Touch Cleaning Services, a trusted professional cleaning company serving Kuala Lumpur, Shah Alam & Selangor, Malaysia with eco-friendly products and a satisfaction guarantee.",
   alternates: { canonical: "/about" },
 };
 
@@ -23,7 +23,7 @@ const values = [
   "Consistent quality in every clean",
   "Eco-friendly products for a healthier environment",
   "Friendly, trained, and reliable staff",
-  "Proudly serving Kuala Lumpur, Malaysia",
+  "Proudly serving Kuala Lumpur, Shah Alam & Selangor",
 ];
 
 export default function AboutPage() {
@@ -45,7 +45,7 @@ export default function AboutPage() {
                 <Image src={images.about} alt="Crystal Touch cleaning professional at work" fill className="object-cover" sizes="(max-width: 1024px) 100vw, 50vw" />
               </div>
               <div className="absolute -bottom-6 -left-2 sm:-left-6 bg-white rounded-2xl shadow-xl border border-line p-6 max-w-[260px]">
-                <p className="text-sm font-semibold text-foreground">Serving Kuala Lumpur</p>
+                <p className="text-sm font-semibold text-foreground">Serving Kuala Lumpur, Shah Alam & Selangor</p>
                 <p className="mt-1 text-sm text-muted leading-relaxed">Homes, offices, and commercial spaces — cleaned with care.</p>
               </div>
             </Reveal>

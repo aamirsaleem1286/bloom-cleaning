@@ -22,7 +22,7 @@ export function Footer() {
               </span>
             </Link>
             <p className="mt-6 text-white/70 leading-relaxed max-w-sm">
-              Professional, eco-friendly cleaning services for homes and businesses across Kuala Lumpur. We make every space sparkle.
+              Professional, eco-friendly cleaning services for homes and businesses across Kuala Lumpur, Shah Alam & Selangor. We make every space sparkle.
             </p>
             <div className="mt-6 flex flex-wrap gap-2">
               {["SSM Registered", "Eco-Friendly", "5+ Years"].map((b) => (

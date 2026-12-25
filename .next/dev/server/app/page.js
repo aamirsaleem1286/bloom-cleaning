@@ -12,7 +12,7 @@ R.c("server/chunks/ssr/[externals]_next_dist_compiled_@vercel_og_index_node_1qv9
 R.c("server/chunks/ssr/node_modules_02zk32tccbsnm._.js")
 R.c("server/chunks/ssr/src_app_0b55whg9_cjvz._.js")
 R.c("server/chunks/ssr/src_app_1uuuhq-xgra-f._.js")
-R.c("server/chunks/ssr/[root-of-the-server]__17tlbagcsz8cx._.js")
+R.c("server/chunks/ssr/[root-of-the-server]__10jlv_b3mv2to._.js")
 R.c("server/chunks/ssr/src_app_template_tsx_217b-ag-dga1_._.js")
 R.c("server/chunks/ssr/node_modules_next_dist_client_components_0gwchfmfj4u8k._.js")
 R.c("server/chunks/ssr/node_modules_next_dist_client_components_builtin_forbidden_0symwr9mbf-fh.js")

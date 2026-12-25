@@ -90,7 +90,7 @@ export function ServiceDetail({ service }: { service: Service }) {
                     "Trained & professional cleaning staff",
                     "Eco-friendly, family-safe products",
                     "No upfront payment required",
-                    "Flexible scheduling across KL",
+                    "Flexible scheduling across KL & Selangor",
                     "Satisfaction guaranteed",
                   ].map((item) => (
                     <div key={item} className="flex items-center gap-3 text-sm text-foreground/85">

@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, Star, ShieldCheck, Leaf, Clock } from "lucide-react";
+import { ArrowRight, Star, ShieldCheck, Leaf, Clock, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { siteConfig } from "@/config/site";
 import { HeroSceneWrapper } from "@/components/3d/SceneWrapper";
@@ -51,16 +51,41 @@ export function Hero() {
             <span className="flex h-5 w-5 items-center justify-center rounded-full bg-brand-soft text-brand">
               <Star className="h-3 w-3 fill-current" />
             </span>
-            <span className="text-xs font-semibold tracking-wide text-brand-dark uppercase">Trusted Cleaning in Kuala Lumpur</span>
+            <span className="text-xs font-semibold tracking-wide text-brand-dark uppercase">Trusted Cleaning in KL & Selangor</span>
           </motion.div>
 
           <h1 className="mt-7 font-display text-4xl sm:text-5xl lg:text-6xl xl:text-[4.25rem] leading-[1.06] tracking-tight text-foreground text-balance [perspective:900px]">
             <motion.span {...line(0.1)} className="block">A cleaner space,</motion.span>
-            <motion.span {...line(0.25)} className="block text-brand">a brighter day.</motion.span>
+            <motion.span {...line(0.25)} className="block text-brand">
+              <span className="relative inline-block">
+                a brighter day.
+                <svg
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -bottom-2 left-0 h-3 w-full text-brand/40"
+                  viewBox="0 0 300 12"
+                  preserveAspectRatio="none"
+                  fill="none"
+                >
+                  <motion.path
+                    d="M2 9 C 60 2, 140 2, 190 6 S 270 11, 298 4"
+                    stroke="currentColor"
+                    strokeWidth="3"
+                    strokeLinecap="round"
+                    initial={reduce ? false : { pathLength: 0 }}
+                    animate={{ pathLength: 1 }}
+                    transition={{ duration: 1.1, delay: wait + 1.1, ease: [0.65, 0, 0.35, 1] }}
+                  />
+                </svg>
+              </span>
+            </motion.span>
           </h1>
 
-          <motion.p {...anim(0.2)} className="mt-6 text-lg sm:text-xl leading-relaxed text-muted max-w-xl">
-            {siteConfig.tagline} Professional home and office cleaning across Kuala Lumpur, delivered with care, eco-friendly products, and a satisfaction guarantee.
+          <motion.p {...anim(0.2)} className="mt-7 flex items-start gap-3 text-xl sm:text-2xl font-semibold leading-snug text-foreground max-w-xl">
+            <MapPin className="mt-0.5 h-6 w-6 shrink-0 text-brand sm:mt-1" aria-hidden="true" />
+            <span>Professional home & office cleaning across Kuala Lumpur, Shah Alam & Selangor</span>
+          </motion.p>
+          <motion.p {...anim(0.25)} className="mt-4 text-lg leading-relaxed text-muted max-w-xl">
+            {siteConfig.tagline} Delivered with care, eco-friendly products, and a satisfaction guarantee.
           </motion.p>
 
           <motion.div {...anim(0.3)} className="mt-9 flex flex-wrap items-center gap-4">

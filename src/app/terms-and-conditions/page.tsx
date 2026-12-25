@@ -41,7 +41,7 @@ export default function TermsPage() {
 
             <Section title="Services">
               <p>
-                {siteConfig.name} provides residential and commercial cleaning services in Kuala Lumpur, Malaysia. Service scope, pricing, and scheduling are confirmed with you before the job is carried out.
+                {siteConfig.name} provides residential and commercial cleaning services in Kuala Lumpur, Shah Alam & Selangor, Malaysia. Service scope, pricing, and scheduling are confirmed with you before the job is carried out.
               </p>
             </Section>
 

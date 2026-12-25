@@ -1,6 +1,29 @@
 {
   "version": 4,
-  "routes": {},
-  "dynamicRoutes": {},
+  "routes": {
+    "/services/home-cleaning": {},
+    "/services/office-cleaning": {},
+    "/services/deep-cleaning": {},
+    "/services/carpet-cleaning": {},
+    "/services/sofa-cleaning": {},
+    "/services/mattress-cleaning": {},
+    "/services/curtain-cleaning": {},
+    "/services/floor-scrubbing": {},
+    "/services/post-renovation-cleaning": {},
+    "/services/move-in-move-out-cleaning": {},
+    "/services/air-conditioning-cleaning": {},
+    "/services/paint-repair-decorating": {}
+  },
+  "dynamicRoutes": {
+    "/services/[slug]": {
+      "dataRoute": null,
+      "dataRouteRegex": null,
+      "fallback": null,
+      "fallbackRevalidate": false,
+      "fallbackSourceRoute": "/services/[slug]",
+      "routeRegex": "^\\/services\\/([^/]+?)(?:\\/)?$",
+      "allowHeader": []
+    }
+  },
   "notFoundRoutes": []
 }

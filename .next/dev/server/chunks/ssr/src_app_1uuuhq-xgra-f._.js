@@ -21,7 +21,7 @@ async function __TURBOPACK__default__export__(props) {
         const data = {
             alt: imageMetadata.alt,
             type: imageMetadata.contentType || 'image/png',
-            url: imageUrl + (idParam ? '/' + idParam : '') + '?' + "a47ae187128bb5d8"
+            url: imageUrl + (idParam ? '/' + idParam : '') + '?' + "a88500e2c0d28b77"
         };
         const { size } = imageMetadata;
         if (size) {
@@ -205,7 +205,7 @@ function OgImage() {
                             lineHeight: 1.4,
                             display: "flex"
                         },
-                        children: "Professional home & office cleaning in Kuala Lumpur, Malaysia."
+                        children: "Professional home & office cleaning across Kuala Lumpur, Shah Alam & Selangor."
                     }, void 0, false, {
                         fileName: "[project]/src/app/opengraph-image.tsx",
                         lineNumber: 34,

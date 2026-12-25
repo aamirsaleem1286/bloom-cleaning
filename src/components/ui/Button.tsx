@@ -12,14 +12,14 @@ const base =
   "inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 disabled:opacity-60 disabled:pointer-events-none whitespace-nowrap";
 const variants: Record<Variant, string> = {
   primary:
-    "bg-brand text-white shadow-[0_10px_30px_rgba(15,138,95,0.28)] hover:bg-brand-dark hover:shadow-[0_14px_36px_rgba(15,138,95,0.34)] hover:-translate-y-0.5",
+    "btn-shine bg-brand text-white shadow-[0_10px_30px_rgba(15,138,95,0.28)] hover:bg-brand-dark hover:shadow-[0_14px_36px_rgba(15,138,95,0.34)] hover:-translate-y-0.5",
   secondary:
     "bg-brand-soft text-brand-dark hover:bg-brand-mint hover:-translate-y-0.5",
   outline:
     "border border-brand/30 text-brand-dark bg-white/50 hover:bg-brand-soft hover:border-brand",
   ghost: "text-brand-dark hover:bg-brand-soft",
   white:
-    "bg-white text-brand-dark shadow-lg hover:shadow-xl hover:-translate-y-0.5",
+    "btn-shine bg-white text-brand-dark shadow-lg hover:shadow-xl hover:-translate-y-0.5",
 };
 const sizes: Record<Size, string> = {
   sm: "px-4 py-2 text-sm",

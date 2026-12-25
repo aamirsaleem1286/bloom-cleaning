@@ -32,7 +32,7 @@ export default function OgImage() {
             Sparkling Spaces, Effortlessly Fresh.
           </div>
           <div style={{ fontSize: 26, color: "#4f665c", marginTop: 24, maxWidth: 760, lineHeight: 1.4, display: "flex" }}>
-            Professional home & office cleaning in Kuala Lumpur, Malaysia.
+            Professional home & office cleaning across Kuala Lumpur, Shah Alam & Selangor.
           </div>
           <div style={{ display: "flex", gap: 16, marginTop: 36 }}>
             {["SSM Registered", "Eco-Friendly", "No Upfront Payment"].map((t) => (

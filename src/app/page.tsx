@@ -41,12 +41,12 @@ export default function HomePage() {
               <SectionHeading
                 eyebrow="Contact & Quote"
                 title="Ready for a spotless space?"
-                description="Tell us what you need and we’ll provide a free, no-obligation quote. We serve homes and businesses across Kuala Lumpur."
+                description="Tell us what you need and we’ll provide a free, no-obligation quote. We serve homes and businesses across Kuala Lumpur, Shah Alam & Selangor."
                 align="left"
               />
               <div className="mt-8 space-y-5">
                 <a href={siteConfig.phoneHref} className="flex items-start gap-4 group">
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white border border-line text-brand shadow-sm group-hover:bg-brand group-hover:text-white transition-colors">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white border border-line text-brand shadow-sm group-hover:bg-brand group-hover:text-white transition-colors icon-wiggle">
                     <Phone className="h-5 w-5" />
                   </span>
                   <div>
@@ -55,7 +55,7 @@ export default function HomePage() {
                   </div>
                 </a>
                 <a href={siteConfig.emailHref} className="flex items-start gap-4 group">
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white border border-line text-brand shadow-sm group-hover:bg-brand group-hover:text-white transition-colors">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white border border-line text-brand shadow-sm group-hover:bg-brand group-hover:text-white transition-colors icon-wiggle">
                     <Mail className="h-5 w-5" />
                   </span>
                   <div>

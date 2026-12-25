@@ -14,7 +14,7 @@ export const images = {
   mattress:
     "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?q=80&w=1600&auto=format&fit=crop",
   curtain:
-    "https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=1600&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1615471618985-97108e2ba478?q=80&w=1600&h=1200&auto=format&fit=crop&crop=focalpoint&fp-x=0.47&fp-y=0.38&fp-z=1.6",
   floor:
     "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?q=80&w=1600&auto=format&fit=crop",
   renovation:

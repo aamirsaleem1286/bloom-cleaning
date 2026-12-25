@@ -13,7 +13,7 @@ export function Partners() {
   return (
     <section className="py-12 lg:py-14 bg-white border-b border-line">
       <div className="container-shell">
-        <p className="text-center text-xs font-bold tracking-[0.22em] uppercase text-muted mb-8">Cleaning for homes & businesses across Kuala Lumpur</p>
+        <p className="text-center text-xs font-bold tracking-[0.22em] uppercase text-muted mb-8">Cleaning for homes & businesses across Kuala Lumpur, Shah Alam & Selangor</p>
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6 items-center">
           {partners.map((p) => {
             const Icon = p.icon;

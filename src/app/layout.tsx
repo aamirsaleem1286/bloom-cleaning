@@ -5,6 +5,7 @@ import { siteConfig } from "@/config/site";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
+import { ScrollProgress } from "@/components/layout/ScrollProgress";
 import { IntroSplash, introScript } from "@/components/layout/IntroSplash";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -29,6 +30,8 @@ export const metadata: Metadata = {
   applicationName: siteConfig.name,
   keywords: [
     "cleaning services Kuala Lumpur",
+    "cleaning services Shah Alam",
+    "cleaning services Selangor",
     "home cleaning Malaysia",
     "office cleaning KL",
     "deep cleaning Kuala Lumpur",
@@ -99,7 +102,7 @@ export default function RootLayout({
         closes: "18:00",
       },
     ],
-    areaServed: "Kuala Lumpur, Malaysia",
+    areaServed: ["Kuala Lumpur, Malaysia", "Shah Alam, Malaysia", "Selangor, Malaysia"],
     priceRange: "$$",
     description: siteConfig.description,
   };
@@ -113,6 +116,7 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
+        <ScrollProgress />
         <Navbar />
         <main className="min-h-screen">{children}</main>
         <Footer />

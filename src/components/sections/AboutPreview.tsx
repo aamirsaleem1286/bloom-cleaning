@@ -10,7 +10,7 @@ import { siteConfig } from "@/config/site";
 const points = [
   "Professional, trained cleaning staff",
   "Eco-friendly and safe cleaning products",
-  "Flexible scheduling across Kuala Lumpur",
+  "Flexible scheduling across Kuala Lumpur, Shah Alam & Selangor",
   "No upfront payment required",
   "Residential and commercial expertise",
   "Satisfaction guaranteed on every job",

@@ -17,7 +17,7 @@ export function SectionHeading({ eyebrow, title, description, align = "center", 
           "inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[11px] font-bold tracking-[0.22em] uppercase mb-5",
           light ? "bg-white/15 text-emerald-50 border border-white/20" : "bg-brand-soft text-brand-dark border border-brand/10"
         )}>
-          <span className={cn("h-1.5 w-1.5 rounded-full", light ? "bg-emerald-200" : "bg-brand")} />
+          <span className={cn("dot-pulse h-1.5 w-1.5 rounded-full", light ? "bg-emerald-200" : "bg-brand")} />
           {eyebrow}
         </span>
       )}
